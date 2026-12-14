@@ -1,0 +1,2 @@
+Shape "trianglemesh" "point3 P" [ 0 0 0 1 0 0 0 1 0 ]
+Include "include_main.pbrt"

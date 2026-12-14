@@ -1,0 +1,20 @@
+# triangle, bilinear, loop subdivision and PLY meshes
+LookAt 0 3 8  0 0 0  0 1 0
+Camera "perspective" "float fov" 40
+Film "rgb" "integer xresolution" 64 "integer yresolution" 48
+WorldBegin
+Shape "trianglemesh"
+  "point3 P" [ 0 0 0  2 0 0  2 2 0  0 2 0 ] "integer indices" [ 0 1 2 0 2 3 ]
+  "normal N" [ 0 0 1 0 0 1 0 0 1 0 0 1 ] "point2 uv" [ 0 0 1 0 1 1 0 1 ]
+AttributeBegin
+  Translate 3 0 0
+  ReverseOrientation
+  Shape "trianglemesh" "point3 P" [ 0 0 0  1 0 0  0 1 0 ]
+AttributeEnd
+Shape "bilinearmesh" "point3 P" [ 0 -3 0  1 -3 0  0 -2 0  1 -2 1 ] "integer indices" [ 0 1 2 3 ]
+Shape "loopsubdiv" "integer levels" 1
+  "point3 P" [ 0 0 0  1 0 0  1 1 0  0 1 0 ] "integer indices" [ 0 1 2 0 2 3 ]
+AttributeBegin
+  Translate -3 0 0
+  Shape "plymesh" "string filename" "../../data/models/quad.ply"
+AttributeEnd

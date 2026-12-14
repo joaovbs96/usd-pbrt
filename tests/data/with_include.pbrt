@@ -1,0 +1,6 @@
+LookAt 0 1 5  0 0 0  0 1 0
+Camera "perspective"
+Include "camera_extra.pbrt"
+WorldBegin
+Import "materials.pbrt"
+Include "geometry/shapes.pbrt"

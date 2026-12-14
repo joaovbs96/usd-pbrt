@@ -1,0 +1,6 @@
+LookAt 0 0 5  0 0 0  0 1 0
+Camera "perspective"
+WorldBegin
+Include "include/shared.pbrt"
+Shape "plymesh" "string filename" "models/quad.ply"
+Shape "plymesh" "string filename" "models/quad.ply.gz"

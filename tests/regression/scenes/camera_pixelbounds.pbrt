@@ -1,0 +1,7 @@
+# film pixelbounds and a cropwindow: pixelbounds is used, as in pbrt
+LookAt 0 0 5  0 0 0  0 1 0
+Camera "perspective" "float fov" 40
+Film "rgb" "integer xresolution" 64 "integer yresolution" 48 "integer pixelbounds" [ 8 40 4 20 ]
+  "float cropwindow" [ 0 1 0 0.5 ]
+WorldBegin
+Shape "sphere"

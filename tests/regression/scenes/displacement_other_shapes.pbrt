@@ -1,0 +1,13 @@
+# pbrt-v4 displaces plymesh shapes only: the displacement of a loop
+# subdivision surface and of a triangle mesh is ignored, as in pbrt
+Camera "perspective"
+WorldBegin
+Texture "bumps" "float" "checkerboard" "float tex1" 0 "float tex2" 0.1
+  "float uscale" 4 "float vscale" 4
+Material "diffuse"
+Shape "loopsubdiv" "integer levels" 2
+  "point3 P" [ 0 0 0  1 0 0  1 1 0  0 1 0 ] "integer indices" [ 0 1 2 0 2 3 ]
+  "texture displacement" "bumps" "float edgelength" 0.05
+Shape "trianglemesh"
+  "point3 P" [ 0 0 0  2 0 0  2 2 0  0 2 0 ] "integer indices" [ 0 1 2 0 2 3 ]
+  "point2 uv" [ 0 0 1 0 1 1 0 1 ] "texture displacement" "bumps"

@@ -1,0 +1,19 @@
+# planar, spherical and cylindrical mappings in the space of the Texture directive
+LookAt 0 0 5  0 0 0  0 1 0
+Camera "perspective"
+WorldBegin
+AttributeBegin
+  Translate 0 1 0
+  Texture "globe" "spectrum" "imagemap" "string filename" "../../data/textures/colors.png"
+    "string mapping" "spherical"
+AttributeEnd
+Texture "can" "spectrum" "imagemap" "string filename" "../../data/textures/colors.png"
+  "string mapping" "cylindrical"
+Texture "floor" "spectrum" "checkerboard" "string mapping" "planar"
+  "vector3 v1" [ 1 0 0 ] "vector3 v2" [ 0 0 1 ] "float udelta" 0.5 "float vdelta" 0.25
+Material "diffuse" "texture reflectance" "globe"
+Shape "sphere"
+Material "diffuse" "texture reflectance" "can"
+Shape "cylinder"
+Material "diffuse" "texture reflectance" "floor"
+Shape "disk"

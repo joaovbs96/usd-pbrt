@@ -1,0 +1,39 @@
+# homogeneous media inside a dielectric and an interface; the exterior medium of a dielectric
+# without an interior one tints its surface over the distance to the light; other media and
+# exterior media are dropped
+MakeNamedMedium "smoke" "string type" "homogeneous" "rgb sigma_a" [ 0.1 0.2 0.3 ]
+  "rgb sigma_s" [ 0.4 0 0 ] "float scale" 2 "float g" 0.25
+MakeNamedMedium "milk" "string type" "homogeneous" "string preset" "Wholemilk"
+MakeNamedMedium "cloud" "string type" "cloud"
+Camera "perspective"
+WorldBegin
+AttributeBegin
+  MediumInterface "smoke" ""
+  Material "dielectric" "float eta" 1.33
+  Shape "sphere"
+AttributeEnd
+AttributeBegin
+  MediumInterface "milk" ""
+  Material "interface"
+  Shape "sphere" "float radius" 2
+AttributeEnd
+AttributeBegin
+  MediumInterface "cloud" ""
+  Material "dielectric"
+  Shape "sphere" "float radius" 3
+AttributeEnd
+AttributeBegin
+  MediumInterface "smoke" ""
+  Material "diffuse"
+  Shape "sphere" "float radius" 4
+AttributeEnd
+AttributeBegin
+  MediumInterface "" "smoke"
+  Shape "sphere" "float radius" 5
+AttributeEnd
+AttributeBegin
+  MediumInterface "" "smoke"
+  Material "dielectric" "float eta" 1.5
+  Shape "sphere" "float radius" 6
+AttributeEnd
+LightSource "point" "point3 from" [ 0 0 10 ]

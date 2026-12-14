@@ -1,0 +1,7 @@
+# TransformTimes and a shutter but no motion: a static scene
+Camera "perspective" "float shutterclose" 0.25
+TransformTimes 0 1
+WorldBegin
+ActiveTransform EndTime
+ActiveTransform All
+Shape "sphere"

@@ -1,0 +1,168 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary pbrt = {
+            string[] approximated = ["line 6: subsurface: the colour is the albedo of pbrt's photon beam diffusion under the interface and the radius the mean free path per channel; the renderer's own profile replaces pbrt's", "line 8: subsurface: the colour is the albedo of pbrt's photon beam diffusion under the interface and the radius the mean free path per channel; the renderer's own profile replaces pbrt's"]
+            int materials = 3
+            int maxDepth = 6
+            string version = "v4"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Scene/Render/Settings"
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    float3 xformOp:scale = (1, 1, -1)
+    uniform token[] xformOpOrder = ["xformOp:scale"]
+
+    def Scope "Shapes"
+    {
+        def Sphere "jelly" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/jelly>
+            double radius = 1
+        }
+
+        def Sphere "wax" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/wax>
+            double radius = 1
+        }
+
+        def Sphere "skin" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/skin>
+            double radius = 1
+        }
+    }
+
+    def Scope "Cameras"
+    {
+        def Camera "Camera"
+        {
+            float2 clippingRange = (0.01, 100000)
+            float focalLength = 10.125
+            float horizontalAperture = 36
+            token projection = "perspective"
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, -1, 0), (0, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Materials"
+    {
+        def Material "jelly"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/jelly/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                float inputs:specular_ior = 1.4
+                float inputs:specular_roughness = 0.56234133
+                color3f inputs:subsurface_color = (0.8, 0.5, 0.3) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:subsurface_radius = 1
+                color3f inputs:subsurface_radius_scale = (1, 0.5, 0.25) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:subsurface_scatter_anisotropy = 0.3
+                float inputs:subsurface_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "wax"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/wax/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                float inputs:specular_ior = 1.33
+                float inputs:specular_roughness = 0
+                color3f inputs:subsurface_color = (0.15369782, 0.15369782, 0.15369782) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:subsurface_radius = 0.25
+                color3f inputs:subsurface_radius_scale = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:subsurface_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "skin"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/skin/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                float inputs:specular_ior = 1.33
+                float inputs:specular_roughness = 0
+                color3f inputs:subsurface_color = (0.44734293, 0.21767317, 0.119563416) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:subsurface_radius = 0.12953368
+                color3f inputs:subsurface_radius_scale = (1, 0.7352381, 0.5181208) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:subsurface_weight = 1
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Render"
+    {
+        def Scope "Products"
+        {
+            def RenderProduct "Main"
+            {
+                rel camera = </Scene/Cameras/Camera>
+                rel orderedVars = </Scene/Render/Vars/color>
+                token productName = "Main.exr"
+                uniform int2 resolution = (1280, 720)
+            }
+        }
+
+        def RenderSettings "Settings"
+        {
+            rel camera = </Scene/Cameras/Camera>
+            uniform float pixelAspectRatio = 1
+            custom int prism:paths:maxDepth = 6
+            rel products = </Scene/Render/Products/Main>
+            uniform int2 resolution = (1280, 720)
+        }
+
+        def Scope "Vars"
+        {
+            def RenderVar "color"
+            {
+                uniform token dataType = "color3f"
+                uniform string sourceName = "color"
+            }
+        }
+    }
+}
+

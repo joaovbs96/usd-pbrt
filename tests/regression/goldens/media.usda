@@ -1,0 +1,267 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary pbrt = {
+            string[] approximated = ["line 37: the exterior medium of a dielectric without an interior medium tints its surface: reflection and transmission lose the medium's transmittance over the mean distance from the shape to the lights, where pbrt absorbs along the paths that leave the shape (scattering counts as absorption)"]
+            string[] dropped = ["line 7: a cloud medium is not supported (only homogeneous media inside a shape are); it is dropped", "line 28: a medium inside a shape whose material does not transmit light (a dielectric or an interface) is not used", "line 32: an exterior medium (the outside of a MediumInterface) is not supported; it is dropped"]
+            int lights = 1
+            int materials = 6
+            int maxDepth = 6
+            string version = "v4"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Scene/Render/Settings"
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    float3 xformOp:scale = (1, 1, -1)
+    uniform token[] xformOpOrder = ["xformOp:scale"]
+
+    def Scope "Shapes"
+    {
+        def Sphere "sphere" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Inline_dielectric_smoke>
+            double radius = 1
+        }
+
+        def Sphere "sphere_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-2, -2, -2), (2, 2, 2)]
+            rel material:binding = </Scene/Materials/Inline_interface_milk>
+            double radius = 2
+        }
+
+        def Sphere "sphere_2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-3, -3, -3), (3, 3, 3)]
+            rel material:binding = </Scene/Materials/Inline_dielectric>
+            double radius = 3
+        }
+
+        def Sphere "sphere_3" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-4, -4, -4), (4, 4, 4)]
+            rel material:binding = </Scene/Materials/Inline_diffuse>
+            double radius = 4
+        }
+
+        def Sphere "sphere_4" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-5, -5, -5), (5, 5, 5)]
+            rel material:binding = </Scene/Materials/Default>
+            double radius = 5
+        }
+
+        def Sphere "sphere_5" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-6, -6, -6), (6, 6, 6)]
+            rel material:binding = </Scene/Materials/Inline_dielectric_smoke_1>
+            double radius = 6
+        }
+    }
+
+    def Scope "Cameras"
+    {
+        def Camera "Camera"
+        {
+            float2 clippingRange = (0.01, 100000)
+            float focalLength = 10.125
+            float horizontalAperture = 36
+            token projection = "perspective"
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, -1, 0), (0, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Materials"
+    {
+        def Material "Inline_dielectric_smoke"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_dielectric_smoke/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.33
+                float inputs:specular_roughness = 0
+                color3f inputs:transmission_color = (0.36787945, 0.67032003, 0.5488116) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:transmission_depth = 1
+                color3f inputs:transmission_scatter = (0.8, 0, 0) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:transmission_scatter_anisotropy = 0.25
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "Inline_interface_milk"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_interface_milk/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                float inputs:specular_ior = 1
+                float inputs:specular_weight = 0
+                color3f inputs:transmission_color = (0.5095737, 0.427867, 0.36787945) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:transmission_depth = 0.2642706
+                color3f inputs:transmission_scatter = (0.67389005, 0.8483087, 0.9963002) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "Inline_dielectric"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_dielectric/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.5
+                float inputs:specular_roughness = 0
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "Inline_diffuse"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_diffuse/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Inline_dielectric_smoke_1"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_dielectric_smoke_1/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                color3f inputs:specular_color = (0.00004539993, 0.01831564, 0.0024787523) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.5
+                float inputs:specular_roughness = 0
+                color3f inputs:transmission_color = (0.006737947, 0.13533528, 0.049787067) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Render"
+    {
+        def Scope "Products"
+        {
+            def RenderProduct "Main"
+            {
+                rel camera = </Scene/Cameras/Camera>
+                rel orderedVars = </Scene/Render/Vars/color>
+                token productName = "Main.exr"
+                uniform int2 resolution = (1280, 720)
+            }
+        }
+
+        def RenderSettings "Settings"
+        {
+            rel camera = </Scene/Cameras/Camera>
+            uniform float pixelAspectRatio = 1
+            custom int prism:paths:maxDepth = 6
+            rel products = </Scene/Render/Products/Main>
+            uniform int2 resolution = (1280, 720)
+        }
+
+        def Scope "Vars"
+        {
+            def RenderVar "color"
+            {
+                uniform token dataType = "color3f"
+                uniform string sourceName = "color"
+            }
+        }
+    }
+
+    def Scope "Lights"
+    {
+        def SphereLight "Point"
+        {
+            color3f inputs:color = (1, 1, 1)
+            float inputs:exposure = 0
+            float inputs:intensity = 318309.88
+            bool inputs:normalize = 0
+            float inputs:radius = 0.001
+            bool treatAsPoint = 1
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 10, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+

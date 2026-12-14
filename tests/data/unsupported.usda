@@ -1,0 +1,126 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary pbrt = {
+            string[] dropped = ["line 9: a light with a different transform at the end time is not animated (pbrt does not animate lights); the start transform is used", "line 11: an unknown directive is ignored", "line 12: shape type cone is not supported; dropped", "line 13: a shape of an unknown type is dropped", "line 14: a curve of degree 2 is dropped (UsdGeom has cubic curves only)", "line 2: film whitebalance is not carried over", "line 1: camera type spherical is not supported; no camera is authored"]
+            string[] ignored = ["Sampler"]
+            int lights = 1
+            int materials = 2
+            int maxDepth = 6
+            bool motionDropped = 1
+            string version = "v4"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Scene/Render/Settings"
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    float3 xformOp:scale = (1, 1, -1)
+    uniform token[] xformOpOrder = ["xformOp:scale"]
+
+    def Scope "Shapes"
+    {
+        def Sphere "sphere" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Default>
+            double radius = 1
+        }
+
+        def Mesh "trianglemesh" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(0, 0, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [3]
+            int[] faceVertexIndices = [0, 1, 2]
+            rel material:binding = </Scene/Materials/Default_Cutout>
+            point3f[] points = [(0, 0, 0), (1, 0, 0), (0, 1, 0)]
+            uniform token subdivisionScheme = "none"
+        }
+    }
+
+    def Scope "Cameras"
+    {
+    }
+
+    def Scope "Materials"
+    {
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Default_Cutout"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default_Cutout/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:geometry_opacity = 0.5
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Render"
+    {
+        def Scope "Products"
+        {
+        }
+
+        def RenderSettings "Settings"
+        {
+            uniform float pixelAspectRatio = 1
+            custom int prism:paths:maxDepth = 6
+            rel products
+            uniform int2 resolution = (64, 64)
+        }
+
+        def Scope "Vars"
+        {
+            def RenderVar "color"
+            {
+                uniform token dataType = "color3f"
+                uniform string sourceName = "color"
+            }
+        }
+    }
+
+    def Scope "Lights"
+    {
+        def SphereLight "Point"
+        {
+            color3f inputs:color = (1, 1, 1)
+            float inputs:exposure = 0
+            float inputs:intensity = 318309.88
+            bool inputs:normalize = 0
+            float inputs:radius = 0.001
+            bool treatAsPoint = 1
+        }
+    }
+}
+

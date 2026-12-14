@@ -1,0 +1,17 @@
+# image, constant, scale, mix and checkerboard textures with uv mappings
+Camera "perspective"
+WorldBegin
+Texture "colors" "spectrum" "imagemap" "string filename" "../../data/textures/colors.png"
+  "float uscale" 2 "float vscale" 2 "string wrap" "clamp"
+Texture "mask" "float" "imagemap" "string filename" "../../data/textures/mask.pfm"
+Texture "grey" "spectrum" "constant" "rgb value" [ 0.4 0.4 0.4 ]
+Texture "dim" "spectrum" "scale" "texture tex" "colors" "float scale" 0.5
+Texture "tiles" "spectrum" "checkerboard" "rgb tex1" [ 0.3 0.3 0.2 ] "rgb tex2" [ 0.7 0.7 0.6 ]
+  "float uscale" 8 "float vscale" 8
+Texture "blend" "spectrum" "mix" "texture tex1" "tiles" "texture tex2" "dim" "float amount" 0.5
+Material "diffuse" "texture reflectance" "blend"
+Shape "sphere"
+Material "dielectric" "texture roughness" "mask"
+Shape "sphere"
+Material "diffuse" "texture reflectance" "grey"
+Shape "sphere"

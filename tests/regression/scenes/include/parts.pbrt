@@ -1,0 +1,4 @@
+# included: a named material and a shape that use the including state
+MakeNamedMaterial "shared" "string type" "diffuse" "rgb reflectance" [ 0.1 0.6 0.2 ]
+NamedMaterial "shared"
+Shape "sphere" "float radius" 0.25

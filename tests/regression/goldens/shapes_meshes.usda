@@ -1,0 +1,172 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary pbrt = {
+            int materials = 1
+            int maxDepth = 6
+            string version = "v4"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Scene/Render/Settings"
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    float3 xformOp:scale = (1, 1, -1)
+    uniform token[] xformOpOrder = ["xformOp:scale"]
+
+    def Scope "Shapes"
+    {
+        def Mesh "trianglemesh" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(0, 0, 0), (2, 2, 0)]
+            int[] faceVertexCounts = [3, 3]
+            int[] faceVertexIndices = [0, 1, 2, 0, 2, 3]
+            rel material:binding = </Scene/Materials/Default>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "vertex"
+            )
+            point3f[] points = [(0, 0, 0), (2, 0, 0), (2, 2, 0), (0, 2, 0)]
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                interpolation = "vertex"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "trianglemesh_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(0, 0, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [3]
+            int[] faceVertexIndices = [0, 1, 2]
+            rel material:binding = </Scene/Materials/Default>
+            uniform token orientation = "leftHanded"
+            point3f[] points = [(0, 0, 0), (1, 0, 0), (0, 1, 0)]
+            uniform token subdivisionScheme = "none"
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (3, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Mesh "bilinearmesh" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(0, -3, 0), (1, -2, 1)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 3, 2]
+            rel material:binding = </Scene/Materials/Default>
+            point3f[] points = [(0, -3, 0), (1, -3, 0), (0, -2, 0), (1, -2, 1)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "loopsubdiv" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(0, 0, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [3, 3]
+            int[] faceVertexIndices = [0, 1, 2, 0, 2, 3]
+            token interpolateBoundary = "edgeOnly"
+            rel material:binding = </Scene/Materials/Default>
+            uniform token orientation = "leftHanded"
+            point3f[] points = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
+            uniform token subdivisionScheme = "loop"
+        }
+
+        def Mesh "quad" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(0, 0, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Default>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-3, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Cameras"
+    {
+        def Camera "Camera"
+        {
+            float2 clippingRange = (0.01, 100000)
+            float focalLength = 37.090946
+            float horizontalAperture = 36
+            token projection = "perspective"
+            float verticalAperture = 27
+            matrix4d xformOp:transform = ( (-1, 0, 0, 0), (0, 0.9363291775690445, -0.3511234415883917, 0), (0, 0.3511234415883917, 0.9363291775690445, 0), (0, 3.0000000000000004, 8.000000000000002, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Materials"
+    {
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Render"
+    {
+        def Scope "Products"
+        {
+            def RenderProduct "Main"
+            {
+                rel camera = </Scene/Cameras/Camera>
+                rel orderedVars = </Scene/Render/Vars/color>
+                token productName = "Main.exr"
+                uniform int2 resolution = (64, 48)
+            }
+        }
+
+        def RenderSettings "Settings"
+        {
+            rel camera = </Scene/Cameras/Camera>
+            uniform float pixelAspectRatio = 1
+            custom int prism:paths:maxDepth = 6
+            rel products = </Scene/Render/Products/Main>
+            uniform int2 resolution = (64, 48)
+        }
+
+        def Scope "Vars"
+        {
+            def RenderVar "color"
+            {
+                uniform token dataType = "color3f"
+                uniform string sourceName = "color"
+            }
+        }
+    }
+}
+

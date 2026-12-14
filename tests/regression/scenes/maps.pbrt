@@ -1,0 +1,10 @@
+# a normal map and a bump map
+Camera "perspective"
+WorldBegin
+Texture "height" "float" "imagemap" "string filename" "../../data/textures/height.png"
+  "float scale" 0.02
+Material "diffuse" "string normalmap" "../../data/textures/normal.png"
+Shape "trianglemesh" "point3 P" [ 0 0 0  1 0 0  1 1 0  0 1 0 ] "integer indices" [ 0 1 2 0 2 3 ]
+  "point2 uv" [ 0 0 1 0 1 1 0 1 ]
+Material "diffuse" "texture displacement" "height"
+Shape "sphere"

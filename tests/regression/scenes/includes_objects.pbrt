@@ -1,0 +1,14 @@
+# Include (text substitution), Import (own graphics state), named objects and instances
+Camera "perspective"
+WorldBegin
+AttributeBegin
+  Translate 1 0 0
+  Include "include/parts.pbrt"
+AttributeEnd
+Import "include/imported.pbrt"
+ObjectInstance "pebble"
+AttributeBegin
+  Translate 2 0 0
+  ObjectInstance "pebble"
+AttributeEnd
+Shape "disk"

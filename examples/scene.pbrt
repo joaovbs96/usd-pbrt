@@ -1,0 +1,39 @@
+# A small pbrt-v4 scene for the examples in the documentation: a camera, a
+# floor, a glass sphere, a gold sphere, a rectangular area light and a uniform sky light.
+LookAt 0 1.5 6  0 0.8 0  0 1 0
+Camera "perspective" "float fov" [ 35 ]
+Film "rgb" "integer xresolution" [ 640 ] "integer yresolution" [ 360 ]
+Integrator "volpath" "integer maxdepth" [ 8 ]
+
+WorldBegin
+
+LightSource "infinite" "rgb L" [ 0.4 0.45 0.5 ]
+
+MakeNamedMaterial "Floor" "string type" "diffuse" "rgb reflectance" [ 0.6 0.6 0.6 ]
+MakeNamedMaterial "Glass" "string type" "dielectric" "float eta" 1.5
+MakeNamedMaterial "Gold" "string type" "conductor" "spectrum eta" "metal-Au-eta"
+  "spectrum k" "metal-Au-k" "float roughness" 0.1
+
+AttributeBegin
+  NamedMaterial "Floor"
+  Shape "bilinearmesh" "point3 P" [ -5 0 -5  5 0 -5  -5 0 5  5 0 5 ]
+AttributeEnd
+
+AttributeBegin
+  NamedMaterial "Glass"
+  Translate -1.1 1 0
+  Shape "sphere" "float radius" 1
+AttributeEnd
+
+AttributeBegin
+  NamedMaterial "Gold"
+  Translate 1.1 1 0
+  Shape "sphere" "float radius" 1
+AttributeEnd
+
+AttributeBegin
+  AreaLightSource "diffuse" "rgb L" [ 8 8 8 ]
+  Translate 0 4 0
+  Rotate 90 1 0 0
+  Shape "bilinearmesh" "point3 P" [ -1 -1 0  1 -1 0  -1 1 0  1 1 0 ]
+AttributeEnd

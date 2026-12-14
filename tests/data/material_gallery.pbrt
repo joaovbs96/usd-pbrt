@@ -1,0 +1,86 @@
+# one shape per material and texture mapping
+LookAt 0 3 12  0 0 0  0 1 0
+Camera "perspective" "float fov" 40
+Film "rgb" "integer xresolution" 320 "integer yresolution" 240
+WorldBegin
+LightSource "infinite" "rgb L" [ 1 1 1 ]
+
+Texture "colors" "spectrum" "imagemap" "string filename" "textures/colors.png"
+  "float uscale" 2 "float vscale" 2 "string wrap" "clamp"
+Texture "mask" "float" "imagemap" "string filename" "textures/mask.pfm"
+Texture "dim" "spectrum" "scale" "texture tex" "colors" "float scale" 0.5
+Texture "tiles" "spectrum" "checkerboard" "rgb tex1" [ 0.3 0.3 0.2 ] "rgb tex2" [ 0.7 0.7 0.6 ]
+  "float uscale" 8 "float vscale" 8
+Texture "blend" "spectrum" "mix" "texture tex1" "tiles" "texture tex2" "dim" "float amount" 0.5
+Texture "cut" "float" "checkerboard" "float tex1" 1 "float tex2" 0
+
+MakeNamedMaterial "paper" "string type" "diffuse" "rgb reflectance" [ 0.8 0.75 0.7 ]
+MakeNamedMaterial "painted" "string type" "diffuse" "texture reflectance" "blend"
+MakeNamedMaterial "varnish" "string type" "coateddiffuse" "rgb reflectance" [ 0.4 0.1 0.05 ]
+  "float roughness" 0.05 "float thickness" 0.02
+MakeNamedMaterial "glass" "string type" "dielectric" "spectrum eta" "glass-BK7"
+MakeNamedMaterial "frosted" "string type" "dielectric" "float eta" 1.45 "texture roughness" "mask"
+MakeNamedMaterial "pane" "string type" "thindielectric" "float eta" 1.5
+MakeNamedMaterial "gold" "string type" "conductor" "spectrum eta" "metal-Au-eta"
+  "spectrum k" "metal-Au-k" "float uroughness" 0.2 "float vroughness" 0.05
+MakeNamedMaterial "mirror" "string type" "conductor" "rgb reflectance" [ 0.9 0.9 0.9 ]
+  "float roughness" 0
+MakeNamedMaterial "lacquered" "string type" "coatedconductor" "float interface.roughness" 0.01
+  "float conductor.roughness" 0.2 "spectrum conductor.eta" "metal-Cu-eta"
+  "spectrum conductor.k" "metal-Cu-k"
+MakeNamedMaterial "leaf" "string type" "diffusetransmission" "rgb reflectance" [ 0.2 0.4 0.1 ]
+  "rgb transmittance" [ 0.1 0.3 0.05 ]
+MakeNamedMaterial "halfglass" "string type" "mix" "string materials" [ "paper" "glass" ]
+  "float amount" 0.3
+MakeNamedMaterial "boundary" "string type" "interface"
+MakeNamedMaterial "fur" "string type" "hair"
+
+NamedMaterial "paper"
+Shape "sphere" "float radius" 1
+NamedMaterial "painted"
+Shape "sphere" "float radius" 1
+NamedMaterial "varnish"
+Shape "sphere" "float radius" 1
+NamedMaterial "glass"
+Shape "sphere" "float radius" 1
+NamedMaterial "frosted"
+Shape "sphere" "float radius" 1
+NamedMaterial "pane"
+Shape "sphere" "float radius" 1
+NamedMaterial "gold"
+Shape "sphere" "float radius" 1
+NamedMaterial "mirror"
+Shape "sphere" "float radius" 1
+NamedMaterial "lacquered"
+Shape "sphere" "float radius" 1
+NamedMaterial "leaf"
+Shape "sphere" "float radius" 1
+NamedMaterial "halfglass"
+Shape "sphere" "float radius" 1
+NamedMaterial "boundary"
+Shape "sphere" "float radius" 1
+NamedMaterial "fur"
+Shape "sphere" "float radius" 1
+
+# the same named material twice shares one USD material
+NamedMaterial "paper"
+Shape "sphere" "float radius" 2
+# two equal inline materials share one, a different one does not
+Material "diffuse" "rgb reflectance" [ 0.1 0.2 0.3 ]
+Shape "sphere" "float radius" 1
+Material "diffuse" "rgb reflectance" [ 0.1 0.2 0.3 ]
+Shape "sphere" "float radius" 1
+Material "diffuse" "rgb reflectance" [ 0.3 0.2 0.1 ]
+Shape "sphere" "float radius" 1
+
+# alpha cutouts, constant and textured
+NamedMaterial "paper"
+Shape "sphere" "float radius" 1 "float alpha" 0.5
+Shape "sphere" "float radius" 1 "texture alpha" "cut"
+
+# an area light on a coated material: one material with both
+AttributeBegin
+  NamedMaterial "varnish"
+  AreaLightSource "diffuse" "rgb L" [ 2 2 2 ]
+  Shape "sphere" "float radius" 0.5
+AttributeEnd

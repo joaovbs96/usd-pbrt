@@ -1,0 +1,7 @@
+# a film cropwindow: pbrt renders the pixels from ceil(64 * 0.1) to ceil(64 * 0.5) and
+# from ceil(48 * 0.25) to ceil(48 * 0.9) (raster y down), the converted data window
+LookAt 0 0 5  0 0 0  0 1 0
+Camera "perspective" "float fov" 40
+Film "rgb" "integer xresolution" 64 "integer yresolution" 48 "float cropwindow" [ 0.1 0.5 0.25 0.9 ]
+WorldBegin
+Shape "sphere"

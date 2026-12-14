@@ -1,0 +1,14 @@
+# point, spot, distant, infinite and area lights; goniometric is dropped
+Camera "perspective"
+WorldBegin
+LightSource "point" "rgb I" [ 2 1 0.5 ] "point3 from" [ 0 4 0 ] "float scale" 3
+LightSource "spot" "point3 from" [ 0 5 0 ] "point3 to" [ 0 0 0 ]
+  "float coneangle" 30 "float conedeltaangle" 6 "float power" 100 "blackbody I" 3000
+LightSource "distant" "point3 from" [ 0 0 0 ] "point3 to" [ 0 0 -1 ] "rgb L" [ 1 0.9 0.8 ]
+  "float illuminance" 2
+LightSource "infinite" "rgb L" [ 0.1 0.2 0.3 ]
+LightSource "goniometric" "string filename" "lamp.ies"
+AttributeBegin
+  AreaLightSource "diffuse" "rgb L" [ 4 4 4 ] "bool twosided" true
+  Shape "disk" "float radius" 2
+AttributeEnd

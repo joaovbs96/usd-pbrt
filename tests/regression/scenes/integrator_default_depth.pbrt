@@ -1,0 +1,7 @@
+# an integrator without a maxdepth parameter: the default 5, a path depth of 6
+LookAt 0 0 5  0 0 0  0 1 0
+Camera "perspective" "float fov" 40
+Film "rgb" "integer xresolution" 32 "integer yresolution" 24
+Integrator "bdpt"
+WorldBegin
+Shape "sphere"

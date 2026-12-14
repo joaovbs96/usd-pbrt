@@ -1,0 +1,16 @@
+# sphere (full and partial), cylinder, disk; a flipped camera frame
+Scale 1 1 -1
+LookAt 0 3 8  0 0 0  0 1 0
+Camera "perspective" "float fov" 40
+Film "rgb" "integer xresolution" 64 "integer yresolution" 48
+WorldBegin
+Shape "sphere" "float radius" 1.5
+AttributeBegin
+  Translate -3 0 0
+  Shape "sphere" "float zmax" 0 "float phimax" 90
+AttributeEnd
+Shape "cylinder" "float radius" 0.5 "float zmin" 0 "float zmax" 2 "float phimax" 270
+AttributeBegin
+  Translate 3 0 0
+  Shape "disk" "float radius" 1 "float innerradius" 0.5 "float height" 1
+AttributeEnd

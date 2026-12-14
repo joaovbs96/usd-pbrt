@@ -1,0 +1,27 @@
+# coated materials apply their normal map to the coat as well as the base
+LookAt 0 0 5  0 0 0  0 1 0
+Camera "perspective" "float fov" 40
+Film "rgb" "integer xresolution" 160 "integer yresolution" 120
+WorldBegin
+LightSource "distant" "point3 from" [ 1 0.4 0.6 ] "point3 to" [ 0 0 0 ] "rgb L" [ 3 3 3 ]
+
+MakeNamedMaterial "coated" "string type" "coateddiffuse" "rgb reflectance" [ 0.5 0.2 0.2 ]
+  "string normalmap" "textures/normal.png"
+MakeNamedMaterial "coated_metal" "string type" "coatedconductor"
+  "string normalmap" "textures/normal.png"
+MakeNamedMaterial "plain_coated" "string type" "coateddiffuse" "rgb reflectance" [ 0.5 0.2 0.2 ]
+
+NamedMaterial "coated"
+AttributeBegin
+  Translate -2.2 0 0
+  Shape "sphere" "float radius" 1
+AttributeEnd
+NamedMaterial "coated_metal"
+AttributeBegin
+  Shape "sphere" "float radius" 1
+AttributeEnd
+NamedMaterial "plain_coated"
+AttributeBegin
+  Translate 2.2 0 0
+  Shape "sphere" "float radius" 1
+AttributeEnd

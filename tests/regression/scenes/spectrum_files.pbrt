@@ -1,0 +1,11 @@
+# spectra read from files, next to the same spectra written inline
+Camera "perspective"
+WorldBegin
+LightSource "point" "spectrum I" "spectra/warm.spd"
+LightSource "point" "spectrum I" [ 400 0.2 500 0.6 600 1.0 700 1.4 ]
+Material "diffuse" "spectrum reflectance" "spectra/flat.spd"
+Shape "sphere"
+Material "diffuse" "spectrum reflectance" [ 380 0.5 780 0.5 ]
+Shape "sphere" "float radius" 2
+Material "diffuse" "spectrum reflectance" "spectra/missing.spd"
+Shape "sphere" "float radius" 3

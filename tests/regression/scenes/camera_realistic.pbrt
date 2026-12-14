@@ -1,0 +1,7 @@
+# a realistic camera: a perspective camera with the lens system's focal length
+LookAt 1 2 10  0 0 0  0 1 0
+Camera "realistic" "string lensfile" "lenses/plano_convex.dat" "float focusdistance" 5
+  "float aperturediameter" 10
+Film "rgb" "integer xresolution" 64 "integer yresolution" 48 "float diagonal" 40
+WorldBegin
+Shape "sphere"

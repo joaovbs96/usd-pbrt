@@ -1,0 +1,236 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary pbrt = {
+            string[] approximated = ["line 8: a light colour outside the Rec. 709 gamut is clamped to it"]
+            int lights = 2
+            int materials = 5
+            int maxDepth = 6
+            string version = "v4"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Scene/Render/Settings"
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    float3 xformOp:scale = (1, 1, -1)
+    uniform token[] xformOpOrder = ["xformOp:scale"]
+
+    def Scope "Shapes"
+    {
+        def Sphere "sphere" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Inline_diffuse>
+            double radius = 1
+        }
+
+        def Sphere "sphere_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Inline_diffuse_1>
+            double radius = 1
+        }
+
+        def Sphere "sphere_2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Inline_conductor>
+            double radius = 1
+        }
+
+        def Sphere "sphere_3" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Inline_diffuse_2>
+            double radius = 1
+        }
+
+        def Sphere "sphere_4" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Inline_diffuse_3>
+            double radius = 1
+        }
+    }
+
+    def Scope "Cameras"
+    {
+        def Camera "Camera"
+        {
+            float2 clippingRange = (0.01, 100000)
+            float focalLength = 10.125
+            float horizontalAperture = 36
+            token projection = "perspective"
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, -1, 0), (0, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Materials"
+    {
+        def Material "Inline_diffuse"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_diffuse/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.1, 0.8, 0.2) (
+                    colorSpace = "lin_rec2020"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Inline_diffuse_1"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_diffuse_1/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color.connect = </Scene/Materials/Inline_diffuse_1/base_color_multiply.outputs:out>
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "base_color_multiply"
+            {
+                uniform token info:id = "ND_multiply_color3FA"
+                color3f inputs:in1 = (0.9, 0.2, 0.1) (
+                    colorSpace = "lin_p3d65"
+                )
+                float inputs:in2 = 0.5
+                color3f outputs:out
+            }
+        }
+
+        def Material "Inline_conductor"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_conductor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.9, 0.6, 0.33440512) (
+                    colorSpace = "lin_ap0"
+                )
+                float inputs:base_metalness = 1
+                color3f inputs:specular_color = (0.898088, 0.96313775, 1) (
+                    colorSpace = "lin_ap0"
+                )
+                float inputs:specular_roughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Inline_diffuse_2"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_diffuse_2/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_ap0"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Inline_diffuse_3"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_diffuse_3/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Render"
+    {
+        def Scope "Products"
+        {
+            def RenderProduct "Main"
+            {
+                rel camera = </Scene/Cameras/Camera>
+                rel orderedVars = </Scene/Render/Vars/color>
+                token productName = "Main.exr"
+                uniform int2 resolution = (1280, 720)
+            }
+        }
+
+        def RenderSettings "Settings"
+        {
+            rel camera = </Scene/Cameras/Camera>
+            uniform float pixelAspectRatio = 1
+            custom int prism:paths:maxDepth = 6
+            rel products = </Scene/Render/Products/Main>
+            uniform int2 resolution = (1280, 720)
+        }
+
+        def Scope "Vars"
+        {
+            def RenderVar "color"
+            {
+                uniform token dataType = "color3f"
+                uniform string sourceName = "color"
+            }
+        }
+    }
+
+    def Scope "Lights"
+    {
+        def SphereLight "Point"
+        {
+            color3f inputs:color = (0, 1.1328999, 0)
+            float inputs:exposure = 0
+            float inputs:intensity = 318309.88
+            bool inputs:normalize = 0
+            float inputs:radius = 0.001
+            bool treatAsPoint = 1
+        }
+
+        def DistantLight "Distant"
+        {
+            float inputs:angle = 0
+            color3f inputs:color = (1.0469364, 0.9945661, 0.91553795)
+            float inputs:exposure = 0
+            float inputs:intensity = 1
+            bool inputs:normalize = 1
+            matrix4d xformOp:transform = ( (-1, 0, 0, 0), (0, 1, -0, 0), (-0, -0, -1, 0), (0, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+

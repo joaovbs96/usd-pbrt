@@ -1,0 +1,3 @@
+Translate 1 0 0
+Shape "sphere"
+Import "../include/more.pbrt"

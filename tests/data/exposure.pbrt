@@ -1,0 +1,5 @@
+# the film sensor scales radiance by shutter interval * iso / 100
+Camera "perspective" "float shutteropen" 0 "float shutterclose" 0.5
+Film "rgb" "float iso" 400 "string sensor" "cie1931"
+WorldBegin
+LightSource "point"

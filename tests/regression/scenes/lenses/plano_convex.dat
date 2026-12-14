@@ -1,0 +1,5 @@
+# A plano-convex lens (index 1.5) with the aperture stop behind it: an
+# effective focal length of radius / (index - 1) = 100 mm.
+# radius	sep	n	aperture
+50	5	1.5	20
+0	95	0	20

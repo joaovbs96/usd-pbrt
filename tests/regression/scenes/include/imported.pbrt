@@ -1,0 +1,5 @@
+# imported: its transform does not leak back
+Translate 0 5 0
+ObjectBegin "pebble"
+  Shape "sphere" "float radius" 0.1
+ObjectEnd

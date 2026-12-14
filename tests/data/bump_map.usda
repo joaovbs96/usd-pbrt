@@ -1,0 +1,342 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary pbrt = {
+            string[] approximated = ["line 11: the displacement is a MaterialX bump of the height times 16 / |dp/du| per face: the renderer's bump node filters the gradient, and pbrt's curvature term (displacement times dn/du, dn/dv) is left out"]
+            int lights = 1
+            int materials = 2
+            int maxDepth = 6
+            string version = "v4"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Scene/Render/Settings"
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    float3 xformOp:scale = (1, 1, -1)
+    uniform token[] xformOpOrder = ["xformOp:scale"]
+
+    def Scope "Shapes"
+    {
+        def Mesh "bumpy" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [3, 3]
+            int[] faceVertexIndices = [0, 1, 2, 2, 1, 3]
+            rel material:binding = </Scene/Materials/bumpy>
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (-1, 1, 0), (1, 1, 0)]
+            float[] primvars:pbrtBumpScale = [8, 8] (
+                interpolation = "uniform"
+            )
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (0, 1), (1, 1)] (
+                interpolation = "vertex"
+            )
+            uniform token subdivisionScheme = "none"
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-1.1, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Mesh "bumpy_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [3, 3]
+            int[] faceVertexIndices = [0, 1, 2, 2, 1, 3]
+            rel material:binding = </Scene/Materials/bumpy>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "vertex"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (-1, 1, 0), (1, 1, 0)]
+            float[] primvars:pbrtBumpScale = [2.6666667, 2.6666667] (
+                interpolation = "uniform"
+            )
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (0, 1), (1, 1)] (
+                interpolation = "vertex"
+            )
+            uniform token subdivisionScheme = "none"
+            matrix4d xformOp:transform = ( (3, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, -2.2, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Mesh "half" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [3, 3]
+            int[] faceVertexIndices = [0, 1, 2, 2, 1, 3]
+            rel material:binding = </Scene/Materials/half>
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (-1, 1, 0), (1, 1, 0)]
+            float[] primvars:pbrtBumpScale = [8, 8] (
+                interpolation = "uniform"
+            )
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (0, 1), (1, 1)] (
+                interpolation = "vertex"
+            )
+            uniform token subdivisionScheme = "none"
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (1.1, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Cameras"
+    {
+        def Camera "Camera"
+        {
+            float2 clippingRange = (0.01, 100000)
+            float focalLength = 37.090946
+            float horizontalAperture = 36
+            token projection = "perspective"
+            float verticalAperture = 27
+            matrix4d xformOp:transform = ( (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 5, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Materials"
+    {
+        def Material "bumpy"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/bumpy/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.7, 0.7, 0.7) (
+                    colorSpace = "lin_rec709"
+                )
+                float3 inputs:geometry_normal.connect = </Scene/Materials/bumpy/geometry_normal_bump.outputs:out>
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "geometry_normal_bump_height_multiply_a_multiply_a_image"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @<DATA>/textures/height.png@ (
+                    colorSpace = "lin_rec709"
+                )
+                float2 inputs:texcoord.connect = </Scene/Materials/bumpy/TexCoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color3f outputs:out
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "ND_geompropvalue_vector2"
+                string inputs:geomprop = "st"
+                float2 outputs:out
+            }
+
+            def Shader "geometry_normal_bump_height_multiply_a_multiply_a_image_mean_rgb"
+            {
+                uniform token info:id = "ND_luminance_color3"
+                color3f inputs:in.connect = </Scene/Materials/bumpy/geometry_normal_bump_height_multiply_a_multiply_a_image.outputs:out>
+                color3f inputs:lumacoeffs = (0.33333334, 0.33333334, 0.33333334)
+                color3f outputs:out
+            }
+
+            def Shader "geometry_normal_bump_height_multiply_a_multiply_a_image_mean"
+            {
+                uniform token info:id = "ND_extract_color3"
+                color3f inputs:in.connect = </Scene/Materials/bumpy/geometry_normal_bump_height_multiply_a_multiply_a_image_mean_rgb.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "geometry_normal_bump_height_multiply_a_multiply"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Scene/Materials/bumpy/geometry_normal_bump_height_multiply_a_multiply_a_image_mean.outputs:out>
+                float inputs:in2 = 0.2
+                float outputs:out
+            }
+
+            def Shader "geometry_normal_bump_height_multiply_b_primvar"
+            {
+                uniform token info:id = "ND_geompropvalue_float"
+                string inputs:geomprop = "pbrtBumpScale"
+                float outputs:out
+            }
+
+            def Shader "geometry_normal_bump_height_multiply"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Scene/Materials/bumpy/geometry_normal_bump_height_multiply_a_multiply.outputs:out>
+                float inputs:in2.connect = </Scene/Materials/bumpy/geometry_normal_bump_height_multiply_b_primvar.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "geometry_normal_bump"
+            {
+                uniform token info:id = "ND_bump_vector3"
+                float inputs:height.connect = </Scene/Materials/bumpy/geometry_normal_bump_height_multiply.outputs:out>
+                float inputs:scale = 1
+                float3 outputs:out
+            }
+        }
+
+        def Material "half"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/half/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_mix_surfaceshader"
+                token inputs:bg.connect = </Scene/Materials/half/Surface_bg.outputs:surface>
+                token inputs:fg.connect = </Scene/Materials/half/Surface_fg.outputs:surface>
+                float inputs:mix = 0.5
+                token outputs:surface
+            }
+
+            def Shader "Surface_bg"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.7, 0.7, 0.7) (
+                    colorSpace = "lin_rec709"
+                )
+                float3 inputs:geometry_normal.connect = </Scene/Materials/half/bg_geometry_normal_bump.outputs:out>
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "bg_geometry_normal_bump_height_multiply_a_multiply_a_image"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @<DATA>/textures/height.png@ (
+                    colorSpace = "lin_rec709"
+                )
+                float2 inputs:texcoord.connect = </Scene/Materials/half/TexCoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color3f outputs:out
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "ND_geompropvalue_vector2"
+                string inputs:geomprop = "st"
+                float2 outputs:out
+            }
+
+            def Shader "bg_geometry_normal_bump_height_multiply_a_multiply_a_image_mean_rgb"
+            {
+                uniform token info:id = "ND_luminance_color3"
+                color3f inputs:in.connect = </Scene/Materials/half/bg_geometry_normal_bump_height_multiply_a_multiply_a_image.outputs:out>
+                color3f inputs:lumacoeffs = (0.33333334, 0.33333334, 0.33333334)
+                color3f outputs:out
+            }
+
+            def Shader "bg_geometry_normal_bump_height_multiply_a_multiply_a_image_mean"
+            {
+                uniform token info:id = "ND_extract_color3"
+                color3f inputs:in.connect = </Scene/Materials/half/bg_geometry_normal_bump_height_multiply_a_multiply_a_image_mean_rgb.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "bg_geometry_normal_bump_height_multiply_a_multiply"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Scene/Materials/half/bg_geometry_normal_bump_height_multiply_a_multiply_a_image_mean.outputs:out>
+                float inputs:in2 = 0.2
+                float outputs:out
+            }
+
+            def Shader "bg_geometry_normal_bump_height_multiply_b_primvar"
+            {
+                uniform token info:id = "ND_geompropvalue_float"
+                string inputs:geomprop = "pbrtBumpScale"
+                float outputs:out
+            }
+
+            def Shader "bg_geometry_normal_bump_height_multiply"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Scene/Materials/half/bg_geometry_normal_bump_height_multiply_a_multiply.outputs:out>
+                float inputs:in2.connect = </Scene/Materials/half/bg_geometry_normal_bump_height_multiply_b_primvar.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "bg_geometry_normal_bump"
+            {
+                uniform token info:id = "ND_bump_vector3"
+                float inputs:height.connect = </Scene/Materials/half/bg_geometry_normal_bump_height_multiply.outputs:out>
+                float inputs:scale = 1
+                float3 outputs:out
+            }
+
+            def Shader "Surface_fg"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.95308733, 0.6387731, 0.53804076) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:base_metalness = 1
+                color3f inputs:specular_color = (0.98632646, 0.9524164, 0.95260775) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_roughness = 0.66874033
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Render"
+    {
+        def Scope "Products"
+        {
+            def RenderProduct "Main"
+            {
+                rel camera = </Scene/Cameras/Camera>
+                rel orderedVars = </Scene/Render/Vars/color>
+                token productName = "Main.exr"
+                uniform int2 resolution = (160, 120)
+            }
+        }
+
+        def RenderSettings "Settings"
+        {
+            rel camera = </Scene/Cameras/Camera>
+            uniform float pixelAspectRatio = 1
+            custom int prism:paths:maxDepth = 6
+            rel products = </Scene/Render/Products/Main>
+            uniform int2 resolution = (160, 120)
+        }
+
+        def Scope "Vars"
+        {
+            def RenderVar "color"
+            {
+                uniform token dataType = "color3f"
+                uniform string sourceName = "color"
+            }
+        }
+    }
+
+    def Scope "Lights"
+    {
+        def DistantLight "Distant"
+        {
+            float inputs:angle = 0
+            color3f inputs:color = (3, 3, 3)
+            float inputs:exposure = 0
+            float inputs:intensity = 1
+            bool inputs:normalize = 1
+            matrix4d xformOp:transform = ( (0.5144957554275265, 0, -0.8574929257125442, 0), (-0.2782074420373286, 0.9459053029269172, -0.16692446522239715, 0), (0.8111071056538127, 0.3244428422615251, 0.4866642633922876, 0), (0, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+

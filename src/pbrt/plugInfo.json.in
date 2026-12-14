@@ -1,0 +1,30 @@
+{
+  "Plugins": [
+    {
+      "Info": {
+        "Types": {
+          "UsdPbrtFileFormat": {
+            "bases": ["SdfFileFormat"],
+            "displayName": "pbrt-v4 scene (import only)",
+            "extensions": ["pbrt"],
+            "formatId": "pbrt",
+            "primary": true,
+            "supportsReading": true,
+            "supportsWriting": false,
+            "supportsEditing": false,
+            "target": "usd"
+          },
+          "UsdPbrtPackageResolver": {
+            "bases": ["ArPackageResolver"],
+            "extensions": ["pbrt"]
+          }
+        }
+      },
+      "LibraryPath": "@PLUG_INFO_LIBRARY_PATH@",
+      "Name": "usdPbrt",
+      "ResourcePath": ".",
+      "Root": "@PLUG_INFO_ROOT@",
+      "Type": "library"
+    }
+  ]
+}

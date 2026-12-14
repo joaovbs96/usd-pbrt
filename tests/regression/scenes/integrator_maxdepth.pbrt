@@ -1,0 +1,8 @@
+# an explicit maxdepth: pbrt counts the bounces after the camera ray, so maxdepth 3
+# is a path depth of 4 (maxdepth 0 shows emission only)
+LookAt 0 0 5  0 0 0  0 1 0
+Camera "perspective" "float fov" 40
+Film "rgb" "integer xresolution" 32 "integer yresolution" 24
+Integrator "path" "integer maxdepth" 3
+WorldBegin
+Shape "sphere"

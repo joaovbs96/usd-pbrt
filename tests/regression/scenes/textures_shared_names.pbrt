@@ -1,0 +1,17 @@
+# a float and a spectrum texture of one name: pbrt keeps them apart, and each
+# parameter finds the texture of its own type
+LookAt 0 0 5  0 0 0  0 1 0
+Camera "perspective" "float fov" 40
+Film "rgb" "integer xresolution" 32 "integer yresolution" 32
+WorldBegin
+Texture "T" "float" "constant" "float value" 0.25
+Texture "T" "spectrum" "constant" "rgb value" [ 0.2 0.4 0.6 ]
+AttributeBegin
+  Material "diffuse" "texture reflectance" "T"
+  Shape "sphere"
+AttributeEnd
+AttributeBegin
+  Translate 3 0 0
+  Material "dielectric" "texture roughness" "T"
+  Shape "sphere"
+AttributeEnd

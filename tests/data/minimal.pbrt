@@ -1,0 +1,7 @@
+# a minimal pbrt-v4 scene
+LookAt 0 1 5  0 0 0  0 1 0
+Camera "perspective" "float fov" [ 45 ]
+Film "rgb" "integer xresolution" [ 640 ] "integer yresolution" [ 480 ]
+WorldBegin
+LightSource "infinite" "rgb L" [ 1 1 1 ]
+Shape "sphere" "float radius" 1

@@ -1,0 +1,562 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary pbrt = {
+            string[] approximated = ["line 17: the shape displacement is a MaterialX displacement: the renderer chooses the tessellation (pbrt splits edges to edgelength, kept as pbrt:edgeLength)", "line 21: the shape displacement is a MaterialX displacement: the renderer chooses the tessellation (pbrt splits edges to edgelength, kept as pbrt:edgeLength)", "line 31: the shape displacement is a MaterialX displacement: the renderer chooses the tessellation (pbrt splits edges to edgelength, kept as pbrt:edgeLength)", "line 36: the shape displacement is a MaterialX displacement: the renderer chooses the tessellation (pbrt splits edges to edgelength, kept as pbrt:edgeLength)", "line 42: the shape displacement is a MaterialX displacement: the renderer chooses the tessellation (pbrt splits edges to edgelength, kept as pbrt:edgeLength)", "line 14: the displacement is a MaterialX bump of the height times 16 / |dp/du| per face: the renderer's bump node filters the gradient, and pbrt's curvature term (displacement times dn/du, dn/dv) is left out"]
+            int materials = 5
+            int maxDepth = 6
+            string version = "v4"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Scene/Render/Settings"
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    float3 xformOp:scale = (1, 1, -1)
+    uniform token[] xformOpOrder = ["xformOp:scale"]
+
+    def Scope "Shapes"
+    {
+        def Mesh "quad" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(0, 0, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/clay_Displaced_bumps>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            custom uniform float pbrt:edgeLength = 0.05
+            point3f[] points = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "quad_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(0, 0, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/clay_Displaced_height>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            custom uniform float pbrt:edgeLength = 1
+            point3f[] points = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (1.5, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Mesh "quad_2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(0, 0, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/clay>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (3, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Mesh "quad_3" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(0, 0, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/clay_Displaced_bumps_Reversed>
+            normal3f[] normals = [(-0, -0, -1), (-0, -0, -1), (-0, -0, -1), (-0, -0, -1)] (
+                interpolation = "faceVarying"
+            )
+            uniform token orientation = "leftHanded"
+            custom uniform float pbrt:edgeLength = 0.05
+            point3f[] points = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-1.5, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Mesh "quad_4" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(0, 0, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/clay_Displaced_bumps>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            custom uniform float pbrt:edgeLength = 0.1
+            point3f[] points = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-3, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Mesh "quad_5" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(0, 0, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/rough_Displaced_bumps>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            custom uniform float pbrt:edgeLength = 0.05
+            point3f[] points = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
+            float[] primvars:pbrtBumpScale = [16] (
+                interpolation = "uniform"
+            )
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, -1.5, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Cameras"
+    {
+        def Camera "Camera"
+        {
+            float2 clippingRange = (0.01, 100000)
+            float focalLength = 37.090946
+            float horizontalAperture = 36
+            token projection = "perspective"
+            float verticalAperture = 27
+            matrix4d xformOp:transform = ( (-1, 0, 0, 0), (0, 0.8320502943378437, -0.5547001962252291, 0), (0, 0.5547001962252291, 0.8320502943378437, 0), (0, 4.000000000000001, 6.000000000000001, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Materials"
+    {
+        def Material "clay_Displaced_bumps"
+        {
+            token outputs:mtlx:displacement.connect = </Scene/Materials/clay_Displaced_bumps/Displacement.outputs:out>
+            token outputs:mtlx:surface.connect = </Scene/Materials/clay_Displaced_bumps/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.6, 0.5, 0.4) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "displacement_checker_cell"
+            {
+                uniform token info:id = "ND_floor_vector2"
+                float2 inputs:in.connect = </Scene/Materials/clay_Displaced_bumps/displacement_uv_scale.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "ND_geompropvalue_vector2"
+                string inputs:geomprop = "st"
+                float2 outputs:out
+            }
+
+            def Shader "displacement_uv_scale"
+            {
+                uniform token info:id = "ND_multiply_vector2"
+                float2 inputs:in1.connect = </Scene/Materials/clay_Displaced_bumps/TexCoord.outputs:out>
+                float2 inputs:in2 = (4, 4)
+                float2 outputs:out
+            }
+
+            def Shader "displacement_checker_sum"
+            {
+                uniform token info:id = "ND_dotproduct_vector2"
+                float2 inputs:in1.connect = </Scene/Materials/clay_Displaced_bumps/displacement_checker_cell.outputs:out>
+                float2 inputs:in2 = (1, 1)
+                float outputs:out
+            }
+
+            def Shader "displacement_checker_parity"
+            {
+                uniform token info:id = "ND_modulo_float"
+                float inputs:in1.connect = </Scene/Materials/clay_Displaced_bumps/displacement_checker_sum.outputs:out>
+                float inputs:in2 = 2
+                float outputs:out
+            }
+
+            def Shader "displacement_checker"
+            {
+                uniform token info:id = "ND_mix_float"
+                float inputs:bg = 0
+                float inputs:fg = 0.1
+                float inputs:mix.connect = </Scene/Materials/clay_Displaced_bumps/displacement_checker_parity.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "Displacement"
+            {
+                uniform token info:id = "ND_displacement_float"
+                float inputs:displacement.connect = </Scene/Materials/clay_Displaced_bumps/displacement_checker.outputs:out>
+                float inputs:scale = 1
+                token outputs:out
+            }
+        }
+
+        def Material "clay_Displaced_height"
+        {
+            token outputs:mtlx:displacement.connect = </Scene/Materials/clay_Displaced_height/Displacement.outputs:out>
+            token outputs:mtlx:surface.connect = </Scene/Materials/clay_Displaced_height/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.6, 0.5, 0.4) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "displacement_multiply_a_image"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @<TESTS>/data/textures/height.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                float2 inputs:texcoord.connect = </Scene/Materials/clay_Displaced_height/TexCoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color3f outputs:out
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "ND_geompropvalue_vector2"
+                string inputs:geomprop = "st"
+                float2 outputs:out
+            }
+
+            def Shader "displacement_multiply_a_image_mean_rgb"
+            {
+                uniform token info:id = "ND_luminance_color3"
+                color3f inputs:in.connect = </Scene/Materials/clay_Displaced_height/displacement_multiply_a_image.outputs:out>
+                color3f inputs:lumacoeffs = (0.33333334, 0.33333334, 0.33333334)
+                color3f outputs:out
+            }
+
+            def Shader "displacement_multiply_a_image_mean"
+            {
+                uniform token info:id = "ND_extract_color3"
+                color3f inputs:in.connect = </Scene/Materials/clay_Displaced_height/displacement_multiply_a_image_mean_rgb.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "displacement_multiply"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Scene/Materials/clay_Displaced_height/displacement_multiply_a_image_mean.outputs:out>
+                float inputs:in2 = 0.2
+                float outputs:out
+            }
+
+            def Shader "Displacement"
+            {
+                uniform token info:id = "ND_displacement_float"
+                float inputs:displacement.connect = </Scene/Materials/clay_Displaced_height/displacement_multiply.outputs:out>
+                float inputs:scale = 1
+                token outputs:out
+            }
+        }
+
+        def Material "clay"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/clay/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.6, 0.5, 0.4) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "clay_Displaced_bumps_Reversed"
+        {
+            token outputs:mtlx:displacement.connect = </Scene/Materials/clay_Displaced_bumps_Reversed/Displacement.outputs:out>
+            token outputs:mtlx:surface.connect = </Scene/Materials/clay_Displaced_bumps_Reversed/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.6, 0.5, 0.4) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "displacement_checker_cell"
+            {
+                uniform token info:id = "ND_floor_vector2"
+                float2 inputs:in.connect = </Scene/Materials/clay_Displaced_bumps_Reversed/displacement_uv_scale.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "ND_geompropvalue_vector2"
+                string inputs:geomprop = "st"
+                float2 outputs:out
+            }
+
+            def Shader "displacement_uv_scale"
+            {
+                uniform token info:id = "ND_multiply_vector2"
+                float2 inputs:in1.connect = </Scene/Materials/clay_Displaced_bumps_Reversed/TexCoord.outputs:out>
+                float2 inputs:in2 = (4, 4)
+                float2 outputs:out
+            }
+
+            def Shader "displacement_checker_sum"
+            {
+                uniform token info:id = "ND_dotproduct_vector2"
+                float2 inputs:in1.connect = </Scene/Materials/clay_Displaced_bumps_Reversed/displacement_checker_cell.outputs:out>
+                float2 inputs:in2 = (1, 1)
+                float outputs:out
+            }
+
+            def Shader "displacement_checker_parity"
+            {
+                uniform token info:id = "ND_modulo_float"
+                float inputs:in1.connect = </Scene/Materials/clay_Displaced_bumps_Reversed/displacement_checker_sum.outputs:out>
+                float inputs:in2 = 2
+                float outputs:out
+            }
+
+            def Shader "displacement_checker"
+            {
+                uniform token info:id = "ND_mix_float"
+                float inputs:bg = 0
+                float inputs:fg = 0.1
+                float inputs:mix.connect = </Scene/Materials/clay_Displaced_bumps_Reversed/displacement_checker_parity.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "Displacement"
+            {
+                uniform token info:id = "ND_displacement_float"
+                float inputs:displacement.connect = </Scene/Materials/clay_Displaced_bumps_Reversed/displacement_checker.outputs:out>
+                float inputs:scale = -1
+                token outputs:out
+            }
+        }
+
+        def Material "rough_Displaced_bumps"
+        {
+            token outputs:mtlx:displacement.connect = </Scene/Materials/rough_Displaced_bumps/Displacement.outputs:out>
+            token outputs:mtlx:surface.connect = </Scene/Materials/rough_Displaced_bumps/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float3 inputs:geometry_normal.connect = </Scene/Materials/rough_Displaced_bumps/geometry_normal_bump.outputs:out>
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "geometry_normal_bump_height_multiply_a_multiply_a_image"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @<TESTS>/data/textures/height.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                float2 inputs:texcoord.connect = </Scene/Materials/rough_Displaced_bumps/TexCoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color3f outputs:out
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "ND_geompropvalue_vector2"
+                string inputs:geomprop = "st"
+                float2 outputs:out
+            }
+
+            def Shader "geometry_normal_bump_height_multiply_a_multiply_a_image_mean_rgb"
+            {
+                uniform token info:id = "ND_luminance_color3"
+                color3f inputs:in.connect = </Scene/Materials/rough_Displaced_bumps/geometry_normal_bump_height_multiply_a_multiply_a_image.outputs:out>
+                color3f inputs:lumacoeffs = (0.33333334, 0.33333334, 0.33333334)
+                color3f outputs:out
+            }
+
+            def Shader "geometry_normal_bump_height_multiply_a_multiply_a_image_mean"
+            {
+                uniform token info:id = "ND_extract_color3"
+                color3f inputs:in.connect = </Scene/Materials/rough_Displaced_bumps/geometry_normal_bump_height_multiply_a_multiply_a_image_mean_rgb.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "geometry_normal_bump_height_multiply_a_multiply"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Scene/Materials/rough_Displaced_bumps/geometry_normal_bump_height_multiply_a_multiply_a_image_mean.outputs:out>
+                float inputs:in2 = 0.2
+                float outputs:out
+            }
+
+            def Shader "geometry_normal_bump_height_multiply_b_primvar"
+            {
+                uniform token info:id = "ND_geompropvalue_float"
+                string inputs:geomprop = "pbrtBumpScale"
+                float outputs:out
+            }
+
+            def Shader "geometry_normal_bump_height_multiply"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Scene/Materials/rough_Displaced_bumps/geometry_normal_bump_height_multiply_a_multiply.outputs:out>
+                float inputs:in2.connect = </Scene/Materials/rough_Displaced_bumps/geometry_normal_bump_height_multiply_b_primvar.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "geometry_normal_bump"
+            {
+                uniform token info:id = "ND_bump_vector3"
+                float inputs:height.connect = </Scene/Materials/rough_Displaced_bumps/geometry_normal_bump_height_multiply.outputs:out>
+                float inputs:scale = 1
+                float3 outputs:out
+            }
+
+            def Shader "displacement_checker_cell"
+            {
+                uniform token info:id = "ND_floor_vector2"
+                float2 inputs:in.connect = </Scene/Materials/rough_Displaced_bumps/displacement_uv_scale.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "displacement_uv_scale"
+            {
+                uniform token info:id = "ND_multiply_vector2"
+                float2 inputs:in1.connect = </Scene/Materials/rough_Displaced_bumps/TexCoord.outputs:out>
+                float2 inputs:in2 = (4, 4)
+                float2 outputs:out
+            }
+
+            def Shader "displacement_checker_sum"
+            {
+                uniform token info:id = "ND_dotproduct_vector2"
+                float2 inputs:in1.connect = </Scene/Materials/rough_Displaced_bumps/displacement_checker_cell.outputs:out>
+                float2 inputs:in2 = (1, 1)
+                float outputs:out
+            }
+
+            def Shader "displacement_checker_parity"
+            {
+                uniform token info:id = "ND_modulo_float"
+                float inputs:in1.connect = </Scene/Materials/rough_Displaced_bumps/displacement_checker_sum.outputs:out>
+                float inputs:in2 = 2
+                float outputs:out
+            }
+
+            def Shader "displacement_checker"
+            {
+                uniform token info:id = "ND_mix_float"
+                float inputs:bg = 0
+                float inputs:fg = 0.1
+                float inputs:mix.connect = </Scene/Materials/rough_Displaced_bumps/displacement_checker_parity.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "Displacement"
+            {
+                uniform token info:id = "ND_displacement_float"
+                float inputs:displacement.connect = </Scene/Materials/rough_Displaced_bumps/displacement_checker.outputs:out>
+                float inputs:scale = 1
+                token outputs:out
+            }
+        }
+    }
+
+    def Scope "Render"
+    {
+        def Scope "Products"
+        {
+            def RenderProduct "Main"
+            {
+                rel camera = </Scene/Cameras/Camera>
+                rel orderedVars = </Scene/Render/Vars/color>
+                token productName = "Main.exr"
+                uniform int2 resolution = (64, 48)
+            }
+        }
+
+        def RenderSettings "Settings"
+        {
+            rel camera = </Scene/Cameras/Camera>
+            uniform float pixelAspectRatio = 1
+            custom int prism:paths:maxDepth = 6
+            rel products = </Scene/Render/Products/Main>
+            uniform int2 resolution = (64, 48)
+        }
+
+        def Scope "Vars"
+        {
+            def RenderVar "color"
+            {
+                uniform token dataType = "color3f"
+                uniform string sourceName = "color"
+            }
+        }
+    }
+}
+

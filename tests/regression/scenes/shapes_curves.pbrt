@@ -1,0 +1,8 @@
+# a cubic curve with two widths, a b-spline ribbon, and a quadratic curve (dropped)
+Camera "perspective"
+WorldBegin
+Shape "curve" "point3 P" [ 0 0 0  1 1 0  2 -1 0  3 0 0 ] "float width0" 0.2 "float width1" 0.1
+  "string type" "cylinder"
+Shape "curve" "point3 P" [ 0 0 1  1 1 1  2 -1 1  3 0 1  4 1 1 ] "string basis" "bspline"
+  "string type" "flat" "float width" 0.05
+Shape "curve" "point3 P" [ 0 0 2  1 1 2  2 0 2 ] "integer degree" 2

@@ -1,0 +1,27 @@
+# an animated camera, shape and instance between times 0 and 1; a light keeps its start
+ActiveTransform StartTime
+LookAt 0 0 10  0 0 0  0 1 0
+ActiveTransform EndTime
+LookAt 1 0 10  1 0 0  0 1 0
+ActiveTransform All
+Camera "perspective" "float shutteropen" 0 "float shutterclose" 0.5
+TransformTimes 0 1
+WorldBegin
+AttributeBegin
+  ActiveTransform EndTime
+  Translate 2 0 0
+  Rotate 90 0 0 1
+  ActiveTransform All
+  Shape "sphere"
+AttributeEnd
+ObjectBegin "rock"
+  Shape "sphere" "float radius" 0.5
+ObjectEnd
+AttributeBegin
+  ActiveTransform EndTime
+  Scale 2 2 2
+  ActiveTransform All
+  ObjectInstance "rock"
+  LightSource "point"
+AttributeEnd
+Shape "disk"

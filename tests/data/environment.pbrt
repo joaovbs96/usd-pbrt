@@ -1,0 +1,10 @@
+# an image infinite light: a small equal-area map, turned so that its +z axis points up
+LookAt 0 1 5  0 0 0  0 1 0
+Camera "perspective" "float fov" [ 45 ]
+Film "rgb" "integer xresolution" [ 640 ] "integer yresolution" [ 480 ]
+WorldBegin
+AttributeBegin
+  Rotate -90 1 0 0
+  LightSource "infinite" "string filename" "textures/sky8.pfm" "float scale" 2
+AttributeEnd
+Shape "sphere" "float radius" 1

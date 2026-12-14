@@ -1,0 +1,445 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary pbrt = {
+            int materials = 3
+            int maxDepth = 6
+            string version = "v4"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Scene/Render/Settings"
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    float3 xformOp:scale = (1, 1, -1)
+    uniform token[] xformOpOrder = ["xformOp:scale"]
+
+    def Scope "Shapes"
+    {
+        def Sphere "sphere" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Inline_diffuse>
+            double radius = 1
+        }
+
+        def Mesh "cylinder" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 1, 66, 65, 1, 2, 67, 66, 2, 3, 68, 67, 3, 4, 69, 68, 4, 5, 70, 69, 5, 6, 71, 70, 6, 7, 72, 71, 7, 8, 73, 72, 8, 9, 74, 73, 9, 10, 75, 74, 10, 11, 76, 75, 11, 12, 77, 76, 12, 13, 78, 77, 13, 14, 79, 78, 14, 15, 80, 79, 15, 16, 81, 80, 16, 17, 82, 81, 17, 18, 83, 82, 18, 19, 84, 83, 19, 20, 85, 84, 20, 21, 86, 85, 21, 22, 87, 86, 22, 23, 88, 87, 23, 24, 89, 88, 24, 25, 90, 89, 25, 26, 91, 90, 26, 27, 92, 91, 27, 28, 93, 92, 28, 29, 94, 93, 29, 30, 95, 94, 30, 31, 96, 95, 31, 32, 97, 96, 32, 33, 98, 97, 33, 34, 99, 98, 34, 35, 100, 99, 35, 36, 101, 100, 36, 37, 102, 101, 37, 38, 103, 102, 38, 39, 104, 103, 39, 40, 105, 104, 40, 41, 106, 105, 41, 42, 107, 106, 42, 43, 108, 107, 43, 44, 109, 108, 44, 45, 110, 109, 45, 46, 111, 110, 46, 47, 112, 111, 47, 48, 113, 112, 48, 49, 114, 113, 49, 50, 115, 114, 50, 51, 116, 115, 51, 52, 117, 116, 52, 53, 118, 117, 53, 54, 119, 118, 54, 55, 120, 119, 55, 56, 121, 120, 56, 57, 122, 121, 57, 58, 123, 122, 58, 59, 124, 123, 59, 60, 125, 124, 60, 61, 126, 125, 61, 62, 127, 126, 62, 63, 128, 127, 63, 64, 129, 128]
+            rel material:binding = </Scene/Materials/Inline_diffuse_1>
+            normal3f[] normals = [(1, 0, 0), (0.9951847, 0.09801714, 0), (0.98078525, 0.19509032, 0), (0.95694035, 0.29028466, 0), (0.9238795, 0.38268343, 0), (0.8819213, 0.47139674, 0), (0.8314696, 0.55557024, 0), (0.77301043, 0.6343933, 0), (0.70710677, 0.70710677, 0), (0.6343933, 0.77301043, 0), (0.55557024, 0.8314696, 0), (0.47139674, 0.8819213, 0), (0.38268343, 0.9238795, 0), (0.29028466, 0.95694035, 0), (0.19509032, 0.98078525, 0), (0.09801714, 0.9951847, 0), (6.123234e-17, 1, 0), (-0.09801714, 0.9951847, 0), (-0.19509032, 0.98078525, 0), (-0.29028466, 0.95694035, 0), (-0.38268343, 0.9238795, 0), (-0.47139674, 0.8819213, 0), (-0.55557024, 0.8314696, 0), (-0.6343933, 0.77301043, 0), (-0.70710677, 0.70710677, 0), (-0.77301043, 0.6343933, 0), (-0.8314696, 0.55557024, 0), (-0.8819213, 0.47139674, 0), (-0.9238795, 0.38268343, 0), (-0.95694035, 0.29028466, 0), (-0.98078525, 0.19509032, 0), (-0.9951847, 0.09801714, 0), (-1, 1.2246469e-16, 0), (-0.9951847, -0.09801714, 0), (-0.98078525, -0.19509032, 0), (-0.95694035, -0.29028466, 0), (-0.9238795, -0.38268343, 0), (-0.8819213, -0.47139674, 0), (-0.8314696, -0.55557024, 0), (-0.77301043, -0.6343933, 0), (-0.70710677, -0.70710677, 0), (-0.6343933, -0.77301043, 0), (-0.55557024, -0.8314696, 0), (-0.47139674, -0.8819213, 0), (-0.38268343, -0.9238795, 0), (-0.29028466, -0.95694035, 0), (-0.19509032, -0.98078525, 0), (-0.09801714, -0.9951847, 0), (-1.8369701e-16, -1, 0), (0.09801714, -0.9951847, 0), (0.19509032, -0.98078525, 0), (0.29028466, -0.95694035, 0), (0.38268343, -0.9238795, 0), (0.47139674, -0.8819213, 0), (0.55557024, -0.8314696, 0), (0.6343933, -0.77301043, 0), (0.70710677, -0.70710677, 0), (0.77301043, -0.6343933, 0), (0.8314696, -0.55557024, 0), (0.8819213, -0.47139674, 0), (0.9238795, -0.38268343, 0), (0.95694035, -0.29028466, 0), (0.98078525, -0.19509032, 0), (0.9951847, -0.09801714, 0), (1, -2.4492937e-16, 0), (1, 0, 0), (0.9951847, 0.09801714, 0), (0.98078525, 0.19509032, 0), (0.95694035, 0.29028466, 0), (0.9238795, 0.38268343, 0), (0.8819213, 0.47139674, 0), (0.8314696, 0.55557024, 0), (0.77301043, 0.6343933, 0), (0.70710677, 0.70710677, 0), (0.6343933, 0.77301043, 0), (0.55557024, 0.8314696, 0), (0.47139674, 0.8819213, 0), (0.38268343, 0.9238795, 0), (0.29028466, 0.95694035, 0), (0.19509032, 0.98078525, 0), (0.09801714, 0.9951847, 0), (6.123234e-17, 1, 0), (-0.09801714, 0.9951847, 0), (-0.19509032, 0.98078525, 0), (-0.29028466, 0.95694035, 0), (-0.38268343, 0.9238795, 0), (-0.47139674, 0.8819213, 0), (-0.55557024, 0.8314696, 0), (-0.6343933, 0.77301043, 0), (-0.70710677, 0.70710677, 0), (-0.77301043, 0.6343933, 0), (-0.8314696, 0.55557024, 0), (-0.8819213, 0.47139674, 0), (-0.9238795, 0.38268343, 0), (-0.95694035, 0.29028466, 0), (-0.98078525, 0.19509032, 0), (-0.9951847, 0.09801714, 0), (-1, 1.2246469e-16, 0), (-0.9951847, -0.09801714, 0), (-0.98078525, -0.19509032, 0), (-0.95694035, -0.29028466, 0), (-0.9238795, -0.38268343, 0), (-0.8819213, -0.47139674, 0), (-0.8314696, -0.55557024, 0), (-0.77301043, -0.6343933, 0), (-0.70710677, -0.70710677, 0), (-0.6343933, -0.77301043, 0), (-0.55557024, -0.8314696, 0), (-0.47139674, -0.8819213, 0), (-0.38268343, -0.9238795, 0), (-0.29028466, -0.95694035, 0), (-0.19509032, -0.98078525, 0), (-0.09801714, -0.9951847, 0), (-1.8369701e-16, -1, 0), (0.09801714, -0.9951847, 0), (0.19509032, -0.98078525, 0), (0.29028466, -0.95694035, 0), (0.38268343, -0.9238795, 0), (0.47139674, -0.8819213, 0), (0.55557024, -0.8314696, 0), (0.6343933, -0.77301043, 0), (0.70710677, -0.70710677, 0), (0.77301043, -0.6343933, 0), (0.8314696, -0.55557024, 0), (0.8819213, -0.47139674, 0), (0.9238795, -0.38268343, 0), (0.95694035, -0.29028466, 0), (0.98078525, -0.19509032, 0), (0.9951847, -0.09801714, 0), (1, -2.4492937e-16, 0)] (
+                interpolation = "vertex"
+            )
+            point3f[] points = [(1, 0, -1), (0.9951847, 0.09801714, -1), (0.98078525, 0.19509032, -1), (0.95694035, 0.29028466, -1), (0.9238795, 0.38268343, -1), (0.8819213, 0.47139674, -1), (0.8314696, 0.55557024, -1), (0.77301043, 0.6343933, -1), (0.70710677, 0.70710677, -1), (0.6343933, 0.77301043, -1), (0.55557024, 0.8314696, -1), (0.47139674, 0.8819213, -1), (0.38268343, 0.9238795, -1), (0.29028466, 0.95694035, -1), (0.19509032, 0.98078525, -1), (0.09801714, 0.9951847, -1), (6.123234e-17, 1, -1), (-0.09801714, 0.9951847, -1), (-0.19509032, 0.98078525, -1), (-0.29028466, 0.95694035, -1), (-0.38268343, 0.9238795, -1), (-0.47139674, 0.8819213, -1), (-0.55557024, 0.8314696, -1), (-0.6343933, 0.77301043, -1), (-0.70710677, 0.70710677, -1), (-0.77301043, 0.6343933, -1), (-0.8314696, 0.55557024, -1), (-0.8819213, 0.47139674, -1), (-0.9238795, 0.38268343, -1), (-0.95694035, 0.29028466, -1), (-0.98078525, 0.19509032, -1), (-0.9951847, 0.09801714, -1), (-1, 1.2246469e-16, -1), (-0.9951847, -0.09801714, -1), (-0.98078525, -0.19509032, -1), (-0.95694035, -0.29028466, -1), (-0.9238795, -0.38268343, -1), (-0.8819213, -0.47139674, -1), (-0.8314696, -0.55557024, -1), (-0.77301043, -0.6343933, -1), (-0.70710677, -0.70710677, -1), (-0.6343933, -0.77301043, -1), (-0.55557024, -0.8314696, -1), (-0.47139674, -0.8819213, -1), (-0.38268343, -0.9238795, -1), (-0.29028466, -0.95694035, -1), (-0.19509032, -0.98078525, -1), (-0.09801714, -0.9951847, -1), (-1.8369701e-16, -1, -1), (0.09801714, -0.9951847, -1), (0.19509032, -0.98078525, -1), (0.29028466, -0.95694035, -1), (0.38268343, -0.9238795, -1), (0.47139674, -0.8819213, -1), (0.55557024, -0.8314696, -1), (0.6343933, -0.77301043, -1), (0.70710677, -0.70710677, -1), (0.77301043, -0.6343933, -1), (0.8314696, -0.55557024, -1), (0.8819213, -0.47139674, -1), (0.9238795, -0.38268343, -1), (0.95694035, -0.29028466, -1), (0.98078525, -0.19509032, -1), (0.9951847, -0.09801714, -1), (1, -2.4492937e-16, -1), (1, 0, 1), (0.9951847, 0.09801714, 1), (0.98078525, 0.19509032, 1), (0.95694035, 0.29028466, 1), (0.9238795, 0.38268343, 1), (0.8819213, 0.47139674, 1), (0.8314696, 0.55557024, 1), (0.77301043, 0.6343933, 1), (0.70710677, 0.70710677, 1), (0.6343933, 0.77301043, 1), (0.55557024, 0.8314696, 1), (0.47139674, 0.8819213, 1), (0.38268343, 0.9238795, 1), (0.29028466, 0.95694035, 1), (0.19509032, 0.98078525, 1), (0.09801714, 0.9951847, 1), (6.123234e-17, 1, 1), (-0.09801714, 0.9951847, 1), (-0.19509032, 0.98078525, 1), (-0.29028466, 0.95694035, 1), (-0.38268343, 0.9238795, 1), (-0.47139674, 0.8819213, 1), (-0.55557024, 0.8314696, 1), (-0.6343933, 0.77301043, 1), (-0.70710677, 0.70710677, 1), (-0.77301043, 0.6343933, 1), (-0.8314696, 0.55557024, 1), (-0.8819213, 0.47139674, 1), (-0.9238795, 0.38268343, 1), (-0.95694035, 0.29028466, 1), (-0.98078525, 0.19509032, 1), (-0.9951847, 0.09801714, 1), (-1, 1.2246469e-16, 1), (-0.9951847, -0.09801714, 1), (-0.98078525, -0.19509032, 1), (-0.95694035, -0.29028466, 1), (-0.9238795, -0.38268343, 1), (-0.8819213, -0.47139674, 1), (-0.8314696, -0.55557024, 1), (-0.77301043, -0.6343933, 1), (-0.70710677, -0.70710677, 1), (-0.6343933, -0.77301043, 1), (-0.55557024, -0.8314696, 1), (-0.47139674, -0.8819213, 1), (-0.38268343, -0.9238795, 1), (-0.29028466, -0.95694035, 1), (-0.19509032, -0.98078525, 1), (-0.09801714, -0.9951847, 1), (-1.8369701e-16, -1, 1), (0.09801714, -0.9951847, 1), (0.19509032, -0.98078525, 1), (0.29028466, -0.95694035, 1), (0.38268343, -0.9238795, 1), (0.47139674, -0.8819213, 1), (0.55557024, -0.8314696, 1), (0.6343933, -0.77301043, 1), (0.70710677, -0.70710677, 1), (0.77301043, -0.6343933, 1), (0.8314696, -0.55557024, 1), (0.8819213, -0.47139674, 1), (0.9238795, -0.38268343, 1), (0.95694035, -0.29028466, 1), (0.98078525, -0.19509032, 1), (0.9951847, -0.09801714, 1), (1, -2.4492937e-16, 1)]
+            texCoord2f[] primvars:st = [(0, 0), (0.015625, 0), (0.03125, 0), (0.046875, 0), (0.0625, 0), (0.078125, 0), (0.09375, 0), (0.109375, 0), (0.125, 0), (0.140625, 0), (0.15625, 0), (0.171875, 0), (0.1875, 0), (0.203125, 0), (0.21875, 0), (0.234375, 0), (0.25, 0), (0.265625, 0), (0.28125, 0), (0.296875, 0), (0.3125, 0), (0.328125, 0), (0.34375, 0), (0.359375, 0), (0.375, 0), (0.390625, 0), (0.40625, 0), (0.421875, 0), (0.4375, 0), (0.453125, 0), (0.46875, 0), (0.484375, 0), (0.5, 0), (0.515625, 0), (0.53125, 0), (0.546875, 0), (0.5625, 0), (0.578125, 0), (0.59375, 0), (0.609375, 0), (0.625, 0), (0.640625, 0), (0.65625, 0), (0.671875, 0), (0.6875, 0), (0.703125, 0), (0.71875, 0), (0.734375, 0), (0.75, 0), (0.765625, 0), (0.78125, 0), (0.796875, 0), (0.8125, 0), (0.828125, 0), (0.84375, 0), (0.859375, 0), (0.875, 0), (0.890625, 0), (0.90625, 0), (0.921875, 0), (0.9375, 0), (0.953125, 0), (0.96875, 0), (0.984375, 0), (1, 0), (0, 1), (0.015625, 1), (0.03125, 1), (0.046875, 1), (0.0625, 1), (0.078125, 1), (0.09375, 1), (0.109375, 1), (0.125, 1), (0.140625, 1), (0.15625, 1), (0.171875, 1), (0.1875, 1), (0.203125, 1), (0.21875, 1), (0.234375, 1), (0.25, 1), (0.265625, 1), (0.28125, 1), (0.296875, 1), (0.3125, 1), (0.328125, 1), (0.34375, 1), (0.359375, 1), (0.375, 1), (0.390625, 1), (0.40625, 1), (0.421875, 1), (0.4375, 1), (0.453125, 1), (0.46875, 1), (0.484375, 1), (0.5, 1), (0.515625, 1), (0.53125, 1), (0.546875, 1), (0.5625, 1), (0.578125, 1), (0.59375, 1), (0.609375, 1), (0.625, 1), (0.640625, 1), (0.65625, 1), (0.671875, 1), (0.6875, 1), (0.703125, 1), (0.71875, 1), (0.734375, 1), (0.75, 1), (0.765625, 1), (0.78125, 1), (0.796875, 1), (0.8125, 1), (0.828125, 1), (0.84375, 1), (0.859375, 1), (0.875, 1), (0.890625, 1), (0.90625, 1), (0.921875, 1), (0.9375, 1), (0.953125, 1), (0.96875, 1), (0.984375, 1), (1, 1)] (
+                interpolation = "vertex"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "disk" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 66, 1, 2, 67, 2, 3, 68, 3, 4, 69, 4, 5, 70, 5, 6, 71, 6, 7, 72, 7, 8, 73, 8, 9, 74, 9, 10, 75, 10, 11, 76, 11, 12, 77, 12, 13, 78, 13, 14, 79, 14, 15, 80, 15, 16, 81, 16, 17, 82, 17, 18, 83, 18, 19, 84, 19, 20, 85, 20, 21, 86, 21, 22, 87, 22, 23, 88, 23, 24, 89, 24, 25, 90, 25, 26, 91, 26, 27, 92, 27, 28, 93, 28, 29, 94, 29, 30, 95, 30, 31, 96, 31, 32, 97, 32, 33, 98, 33, 34, 99, 34, 35, 100, 35, 36, 101, 36, 37, 102, 37, 38, 103, 38, 39, 104, 39, 40, 105, 40, 41, 106, 41, 42, 107, 42, 43, 108, 43, 44, 109, 44, 45, 110, 45, 46, 111, 46, 47, 112, 47, 48, 113, 48, 49, 114, 49, 50, 115, 50, 51, 116, 51, 52, 117, 52, 53, 118, 53, 54, 119, 54, 55, 120, 55, 56, 121, 56, 57, 122, 57, 58, 123, 58, 59, 124, 59, 60, 125, 60, 61, 126, 61, 62, 127, 62, 63, 128, 63, 64, 129]
+            rel material:binding = </Scene/Materials/Inline_diffuse_2>
+            point3f[] points = [(1, 0, 0), (0.9951847, 0.09801714, 0), (0.98078525, 0.19509032, 0), (0.95694035, 0.29028466, 0), (0.9238795, 0.38268343, 0), (0.8819213, 0.47139674, 0), (0.8314696, 0.55557024, 0), (0.77301043, 0.6343933, 0), (0.70710677, 0.70710677, 0), (0.6343933, 0.77301043, 0), (0.55557024, 0.8314696, 0), (0.47139674, 0.8819213, 0), (0.38268343, 0.9238795, 0), (0.29028466, 0.95694035, 0), (0.19509032, 0.98078525, 0), (0.09801714, 0.9951847, 0), (6.123234e-17, 1, 0), (-0.09801714, 0.9951847, 0), (-0.19509032, 0.98078525, 0), (-0.29028466, 0.95694035, 0), (-0.38268343, 0.9238795, 0), (-0.47139674, 0.8819213, 0), (-0.55557024, 0.8314696, 0), (-0.6343933, 0.77301043, 0), (-0.70710677, 0.70710677, 0), (-0.77301043, 0.6343933, 0), (-0.8314696, 0.55557024, 0), (-0.8819213, 0.47139674, 0), (-0.9238795, 0.38268343, 0), (-0.95694035, 0.29028466, 0), (-0.98078525, 0.19509032, 0), (-0.9951847, 0.09801714, 0), (-1, 1.2246469e-16, 0), (-0.9951847, -0.09801714, 0), (-0.98078525, -0.19509032, 0), (-0.95694035, -0.29028466, 0), (-0.9238795, -0.38268343, 0), (-0.8819213, -0.47139674, 0), (-0.8314696, -0.55557024, 0), (-0.77301043, -0.6343933, 0), (-0.70710677, -0.70710677, 0), (-0.6343933, -0.77301043, 0), (-0.55557024, -0.8314696, 0), (-0.47139674, -0.8819213, 0), (-0.38268343, -0.9238795, 0), (-0.29028466, -0.95694035, 0), (-0.19509032, -0.98078525, 0), (-0.09801714, -0.9951847, 0), (-1.8369701e-16, -1, 0), (0.09801714, -0.9951847, 0), (0.19509032, -0.98078525, 0), (0.29028466, -0.95694035, 0), (0.38268343, -0.9238795, 0), (0.47139674, -0.8819213, 0), (0.55557024, -0.8314696, 0), (0.6343933, -0.77301043, 0), (0.70710677, -0.70710677, 0), (0.77301043, -0.6343933, 0), (0.8314696, -0.55557024, 0), (0.8819213, -0.47139674, 0), (0.9238795, -0.38268343, 0), (0.95694035, -0.29028466, 0), (0.98078525, -0.19509032, 0), (0.9951847, -0.09801714, 0), (1, -2.4492937e-16, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, 0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (-0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0), (0, -0, 0)]
+            texCoord2f[] primvars:st = [(0, 0), (0.015625, 0), (0.03125, 0), (0.046875, 0), (0.0625, 0), (0.078125, 0), (0.09375, 0), (0.109375, 0), (0.125, 0), (0.140625, 0), (0.15625, 0), (0.171875, 0), (0.1875, 0), (0.203125, 0), (0.21875, 0), (0.234375, 0), (0.25, 0), (0.265625, 0), (0.28125, 0), (0.296875, 0), (0.3125, 0), (0.328125, 0), (0.34375, 0), (0.359375, 0), (0.375, 0), (0.390625, 0), (0.40625, 0), (0.421875, 0), (0.4375, 0), (0.453125, 0), (0.46875, 0), (0.484375, 0), (0.5, 0), (0.515625, 0), (0.53125, 0), (0.546875, 0), (0.5625, 0), (0.578125, 0), (0.59375, 0), (0.609375, 0), (0.625, 0), (0.640625, 0), (0.65625, 0), (0.671875, 0), (0.6875, 0), (0.703125, 0), (0.71875, 0), (0.734375, 0), (0.75, 0), (0.765625, 0), (0.78125, 0), (0.796875, 0), (0.8125, 0), (0.828125, 0), (0.84375, 0), (0.859375, 0), (0.875, 0), (0.890625, 0), (0.90625, 0), (0.921875, 0), (0.9375, 0), (0.953125, 0), (0.96875, 0), (0.984375, 0), (1, 0), (0, 1), (0.015625, 1), (0.03125, 1), (0.046875, 1), (0.0625, 1), (0.078125, 1), (0.09375, 1), (0.109375, 1), (0.125, 1), (0.140625, 1), (0.15625, 1), (0.171875, 1), (0.1875, 1), (0.203125, 1), (0.21875, 1), (0.234375, 1), (0.25, 1), (0.265625, 1), (0.28125, 1), (0.296875, 1), (0.3125, 1), (0.328125, 1), (0.34375, 1), (0.359375, 1), (0.375, 1), (0.390625, 1), (0.40625, 1), (0.421875, 1), (0.4375, 1), (0.453125, 1), (0.46875, 1), (0.484375, 1), (0.5, 1), (0.515625, 1), (0.53125, 1), (0.546875, 1), (0.5625, 1), (0.578125, 1), (0.59375, 1), (0.609375, 1), (0.625, 1), (0.640625, 1), (0.65625, 1), (0.671875, 1), (0.6875, 1), (0.703125, 1), (0.71875, 1), (0.734375, 1), (0.75, 1), (0.765625, 1), (0.78125, 1), (0.796875, 1), (0.8125, 1), (0.828125, 1), (0.84375, 1), (0.859375, 1), (0.875, 1), (0.890625, 1), (0.90625, 1), (0.921875, 1), (0.9375, 1), (0.953125, 1), (0.96875, 1), (0.984375, 1), (1, 1)] (
+                interpolation = "vertex"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+    }
+
+    def Scope "Cameras"
+    {
+        def Camera "Camera"
+        {
+            float2 clippingRange = (0.01, 100000)
+            float focalLength = 10.125
+            float horizontalAperture = 36
+            token projection = "perspective"
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 5, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Materials"
+    {
+        def Material "Inline_diffuse"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_diffuse/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color.connect = </Scene/Materials/Inline_diffuse/base_color_image.outputs:out>
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "base_color_image"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @<TESTS>/data/textures/colors.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                float2 inputs:texcoord.connect = </Scene/Materials/Inline_diffuse/base_color_proj.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color3f outputs:out
+            }
+
+            def Shader "base_color_proj_position"
+            {
+                uniform token info:id = "ND_position_vector3"
+                string inputs:space = "world"
+                float3 outputs:out
+            }
+
+            def Shader "base_color_proj_transform"
+            {
+                uniform token info:id = "ND_transformmatrix_vector3M4"
+                float3 inputs:in.connect = </Scene/Materials/Inline_diffuse/base_color_proj_position.outputs:out>
+                matrix4d inputs:mat = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, -1, 0), (0, -1, 0, 1) )
+                float3 outputs:out
+            }
+
+            def Shader "base_color_proj_direction"
+            {
+                uniform token info:id = "ND_normalize_vector3"
+                float3 inputs:in.connect = </Scene/Materials/Inline_diffuse/base_color_proj_transform.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "base_color_proj_z_clamp"
+            {
+                uniform token info:id = "ND_clamp_float"
+                float inputs:high = 1
+                float inputs:in.connect = </Scene/Materials/Inline_diffuse/base_color_proj_z.outputs:out>
+                float inputs:low = -1
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_z"
+            {
+                uniform token info:id = "ND_extract_vector3"
+                float3 inputs:in.connect = </Scene/Materials/Inline_diffuse/base_color_proj_direction.outputs:out>
+                int inputs:index = 2
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_theta"
+            {
+                uniform token info:id = "ND_acos_float"
+                float inputs:in.connect = </Scene/Materials/Inline_diffuse/base_color_proj_z_clamp.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_s"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Scene/Materials/Inline_diffuse/base_color_proj_theta.outputs:out>
+                float inputs:in2 = 0.31830987
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_x"
+            {
+                uniform token info:id = "ND_extract_vector3"
+                float3 inputs:in.connect = </Scene/Materials/Inline_diffuse/base_color_proj_direction.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_y"
+            {
+                uniform token info:id = "ND_extract_vector3"
+                float3 inputs:in.connect = </Scene/Materials/Inline_diffuse/base_color_proj_direction.outputs:out>
+                int inputs:index = 1
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_phi"
+            {
+                uniform token info:id = "ND_atan2_float"
+                float inputs:inx.connect = </Scene/Materials/Inline_diffuse/base_color_proj_x.outputs:out>
+                float inputs:iny.connect = </Scene/Materials/Inline_diffuse/base_color_proj_y.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_t_turns"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Scene/Materials/Inline_diffuse/base_color_proj_phi.outputs:out>
+                float inputs:in2 = 0.15915494
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_t"
+            {
+                uniform token info:id = "ND_modulo_float"
+                float inputs:in1.connect = </Scene/Materials/Inline_diffuse/base_color_proj_t_turns.outputs:out>
+                float inputs:in2 = 1
+                float outputs:out
+            }
+
+            def Shader "base_color_proj"
+            {
+                uniform token info:id = "ND_combine2_vector2"
+                float inputs:in1.connect = </Scene/Materials/Inline_diffuse/base_color_proj_s.outputs:out>
+                float inputs:in2.connect = </Scene/Materials/Inline_diffuse/base_color_proj_t.outputs:out>
+                float2 outputs:out
+            }
+        }
+
+        def Material "Inline_diffuse_1"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_diffuse_1/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color.connect = </Scene/Materials/Inline_diffuse_1/base_color_image.outputs:out>
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "base_color_image"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @<TESTS>/data/textures/colors.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                float2 inputs:texcoord.connect = </Scene/Materials/Inline_diffuse_1/base_color_proj.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color3f outputs:out
+            }
+
+            def Shader "base_color_proj_position"
+            {
+                uniform token info:id = "ND_position_vector3"
+                string inputs:space = "world"
+                float3 outputs:out
+            }
+
+            def Shader "base_color_proj_transform"
+            {
+                uniform token info:id = "ND_transformmatrix_vector3M4"
+                float3 inputs:in.connect = </Scene/Materials/Inline_diffuse_1/base_color_proj_position.outputs:out>
+                matrix4d inputs:mat = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, -1, 0), (0, 0, 0, 1) )
+                float3 outputs:out
+            }
+
+            def Shader "base_color_proj_x"
+            {
+                uniform token info:id = "ND_extract_vector3"
+                float3 inputs:in.connect = </Scene/Materials/Inline_diffuse_1/base_color_proj_transform.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_y"
+            {
+                uniform token info:id = "ND_extract_vector3"
+                float3 inputs:in.connect = </Scene/Materials/Inline_diffuse_1/base_color_proj_transform.outputs:out>
+                int inputs:index = 1
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_phi"
+            {
+                uniform token info:id = "ND_atan2_float"
+                float inputs:inx.connect = </Scene/Materials/Inline_diffuse_1/base_color_proj_x.outputs:out>
+                float inputs:iny.connect = </Scene/Materials/Inline_diffuse_1/base_color_proj_y.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_s_turns"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Scene/Materials/Inline_diffuse_1/base_color_proj_phi.outputs:out>
+                float inputs:in2 = 0.15915494
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_s"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Scene/Materials/Inline_diffuse_1/base_color_proj_s_turns.outputs:out>
+                float inputs:in2 = 0.5
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_z"
+            {
+                uniform token info:id = "ND_extract_vector3"
+                float3 inputs:in.connect = </Scene/Materials/Inline_diffuse_1/base_color_proj_transform.outputs:out>
+                int inputs:index = 2
+                float outputs:out
+            }
+
+            def Shader "base_color_proj"
+            {
+                uniform token info:id = "ND_combine2_vector2"
+                float inputs:in1.connect = </Scene/Materials/Inline_diffuse_1/base_color_proj_s.outputs:out>
+                float inputs:in2.connect = </Scene/Materials/Inline_diffuse_1/base_color_proj_z.outputs:out>
+                float2 outputs:out
+            }
+        }
+
+        def Material "Inline_diffuse_2"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Inline_diffuse_2/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color.connect = </Scene/Materials/Inline_diffuse_2/base_color_checker.outputs:out>
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "base_color_checker_cell"
+            {
+                uniform token info:id = "ND_floor_vector2"
+                float2 inputs:in.connect = </Scene/Materials/Inline_diffuse_2/base_color_proj.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "base_color_proj_position"
+            {
+                uniform token info:id = "ND_position_vector3"
+                string inputs:space = "world"
+                float3 outputs:out
+            }
+
+            def Shader "base_color_proj_transform"
+            {
+                uniform token info:id = "ND_transformmatrix_vector3M4"
+                float3 inputs:in.connect = </Scene/Materials/Inline_diffuse_2/base_color_proj_position.outputs:out>
+                matrix4d inputs:mat = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, -1, 0), (0, 0, 0, 1) )
+                float3 outputs:out
+            }
+
+            def Shader "base_color_proj_s_dot"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Scene/Materials/Inline_diffuse_2/base_color_proj_transform.outputs:out>
+                float3 inputs:in2 = (1, 0, 0)
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_s"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Scene/Materials/Inline_diffuse_2/base_color_proj_s_dot.outputs:out>
+                float inputs:in2 = 0.5
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_t_dot"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Scene/Materials/Inline_diffuse_2/base_color_proj_transform.outputs:out>
+                float3 inputs:in2 = (0, 0, 1)
+                float outputs:out
+            }
+
+            def Shader "base_color_proj_t"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Scene/Materials/Inline_diffuse_2/base_color_proj_t_dot.outputs:out>
+                float inputs:in2 = 0.25
+                float outputs:out
+            }
+
+            def Shader "base_color_proj"
+            {
+                uniform token info:id = "ND_combine2_vector2"
+                float inputs:in1.connect = </Scene/Materials/Inline_diffuse_2/base_color_proj_s.outputs:out>
+                float inputs:in2.connect = </Scene/Materials/Inline_diffuse_2/base_color_proj_t.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "base_color_checker_sum"
+            {
+                uniform token info:id = "ND_dotproduct_vector2"
+                float2 inputs:in1.connect = </Scene/Materials/Inline_diffuse_2/base_color_checker_cell.outputs:out>
+                float2 inputs:in2 = (1, 1)
+                float outputs:out
+            }
+
+            def Shader "base_color_checker_parity"
+            {
+                uniform token info:id = "ND_modulo_float"
+                float inputs:in1.connect = </Scene/Materials/Inline_diffuse_2/base_color_checker_sum.outputs:out>
+                float inputs:in2 = 2
+                float outputs:out
+            }
+
+            def Shader "base_color_checker"
+            {
+                uniform token info:id = "ND_mix_color3"
+                color3f inputs:bg = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                color3f inputs:fg = (0, 0, 0) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:mix.connect = </Scene/Materials/Inline_diffuse_2/base_color_checker_parity.outputs:out>
+                color3f outputs:out
+            }
+        }
+    }
+
+    def Scope "Render"
+    {
+        def Scope "Products"
+        {
+            def RenderProduct "Main"
+            {
+                rel camera = </Scene/Cameras/Camera>
+                rel orderedVars = </Scene/Render/Vars/color>
+                token productName = "Main.exr"
+                uniform int2 resolution = (1280, 720)
+            }
+        }
+
+        def RenderSettings "Settings"
+        {
+            rel camera = </Scene/Cameras/Camera>
+            uniform float pixelAspectRatio = 1
+            custom int prism:paths:maxDepth = 6
+            rel products = </Scene/Render/Products/Main>
+            uniform int2 resolution = (1280, 720)
+        }
+
+        def Scope "Vars"
+        {
+            def RenderVar "color"
+            {
+                uniform token dataType = "color3f"
+                uniform string sourceName = "color"
+            }
+        }
+    }
+}
+

@@ -1,0 +1,16 @@
+# a camera that flips x before LookAt (as the Tungsten exporter writes it): its frame has a
+# negative determinant, so the scene needs no mirror and world +x is on the image right
+Scale -1 1 1
+LookAt 0 0 5  0 0 0  0 1 0
+Camera "perspective" "float fov" 30
+Film "rgb" "integer xresolution" 200 "integer yresolution" 100
+WorldBegin
+AttributeBegin
+  Translate 2 0 0
+  Shape "sphere" "float radius" 0.5
+AttributeEnd
+AttributeBegin
+  Translate -2 0 0
+  Shape "sphere" "float radius" 0.25
+AttributeEnd
+Shape "trianglemesh" "point3 P" [ -1 -1 -1  1 -1 -1  0 1 -1 ]

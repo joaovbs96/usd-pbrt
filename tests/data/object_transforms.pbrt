@@ -1,0 +1,16 @@
+# an object defined with a translation and a shear (ConcatTransform, column by column),
+# instanced under a rotation and a mirroring scale
+Camera "perspective"
+WorldBegin
+ObjectBegin "arm"
+  Translate 1 0 0
+  ConcatTransform [ 1 0 0 0  0.5 1 0 0  0 0 1 0  0 2 0 1 ]
+  Shape "trianglemesh" "point3 P" [ 0 0 0  1 0 0  0 1 0 ]
+ObjectEnd
+AttributeBegin
+  Translate 0 0 -3
+  Scale -1 1 1
+  Rotate 90 0 0 1
+  ObjectInstance "arm"
+AttributeEnd
+ObjectInstance "arm"

@@ -1,0 +1,29 @@
+# an object with two shapes instanced three times, plus a shape inside a nested scope
+Camera "perspective"
+WorldBegin
+ObjectBegin "post"
+  Shape "trianglemesh" "point3 P" [ 0 0 0 1 0 0 0 1 0 ]
+  AttributeBegin
+    Translate 0 0 2
+    Shape "sphere" "float radius" 0.25
+  AttributeEnd
+ObjectEnd
+ObjectBegin "empty"
+ObjectEnd
+AttributeBegin
+  Translate 4 0 0
+  ObjectInstance "post"
+AttributeEnd
+AttributeBegin
+  Translate 8 0 0
+  Rotate 90 0 1 0
+  Scale 2 2 2
+  ObjectInstance "post"
+AttributeEnd
+CoordinateSystem "here"
+Translate 0 0 -5
+ObjectInstance "post"
+ObjectInstance "empty"
+ObjectInstance "nothere"
+CoordSysTransform "here"
+Shape "sphere"

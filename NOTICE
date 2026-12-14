@@ -1,0 +1,52 @@
+usd-pbrt
+Copyright 2025-2026 João Vítor Silva
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It uses usd-scene-import-core (Apache License 2.0), included as a git submodule
+in external/core, with its own NOTICE (external/core/NOTICE).
+
+This product includes, through usd-scene-import-core (licence files under
+external/core/third_party):
+- tinyobjloader (https://github.com/tinyobjloader/tinyobjloader) by Syoyo
+  Fujita and contributors, version 2.0.1, MIT licence (tinyobjloader/LICENSE),
+  with the fast_float 8.0.2 it embeds by Daniel Lemire and contributors (MIT
+  licence, in tiny_obj_loader.h);
+- tinyply (https://github.com/ddiakopoulos/tinyply) by Dimitri Diakopoulos,
+  version 3.0, public domain (2-clause BSD licence where that is not
+  recognised; in tinyply.h);
+- stb_image and stb_image_write (https://github.com/nothings/stb) by Sean
+  Barrett and contributors, public domain or MIT licence (stb/LICENSE);
+- tinyexr (https://github.com/syoyo/tinyexr) by Syoyo Fujita and contributors,
+  version 1.0.13, BSD 3-Clause licence (tinyexr/LICENSE), with the OpenEXR
+  code it includes, Copyright (c) 2002-2004 Industrial Light & Magic, a
+  division of Lucas Digital Ltd. LLC, BSD 3-Clause licence (in tinyexr.h);
+- miniz (https://github.com/richgel999/miniz), shipped with tinyexr, by Rich
+  Geldreich, RAD Game Tools and Valve Software, version 11.0.2, MIT licence
+  (tinyexr/deps/miniz/LICENSE), built when zlib is not found.
+
+The RGB complex indices of named metals in external/core/src/io/conductor.cpp are derived data
+from Tungsten's ComplexIorData.hpp (https://github.com/tunabrain/tungsten),
+Copyright (c) 2014 Benedikt Bitterli, zlib licence: the measured spectra
+integrated to linear sRGB.
+
+The measured metal spectra in src/pbrt/metal_spectra.cpp (pbrt-v4's
+metal-<name>-eta and metal-<name>-k) are copied from pbrt-v4
+(src/pbrt/util/spectrum.cpp, https://github.com/mmp/pbrt-v4), Copyright (c)
+1998-2020 Matt Pharr, Wenzel Jakob and Greg Humphreys, Apache License 2.0.
+
+The table of measured scattering coefficients in src/pbrt/materials.cpp
+(MeasuredMedium) is copied from pbrt-v4 (src/pbrt/media.cpp,
+https://github.com/mmp/pbrt-v4), Copyright (c) 1998-2020 Matt Pharr, Wenzel
+Jakob and Greg Humphreys, Apache License 2.0. pbrt-v4 cites its sources:
+H. W. Jensen, S. R. Marschner, M. Levoy and P. Hanrahan, "A Practical Model
+for Subsurface Light Transport", SIGGRAPH 2001; and S. G. Narasimhan, M. Gupta,
+C. Donner, R. Ramamoorthi, S. K. Nayar and H. W. Jensen, "Acquiring Scattering
+Properties of Participating Media by Dilution", SIGGRAPH 2006.
+
+The comparison image in the README (docs/images/bmw-m6.png) is a modified render
+of "BMW M6 2006" by tyrant monkey (http://www.blendswap.com/blends/view/3557, CC0)
+from the pbrt-v4-scenes collection (https://github.com/mmp/pbrt-v4-scenes), with
+Poly Haven's "Sunflowers" environment map by Sergej Majboroda (CC0,
+https://polyhaven.com/a/sunflowers). Its error map is made with NVIDIA's FLIP
+(https://github.com/NVlabs/flip). The scene itself is not distributed here.

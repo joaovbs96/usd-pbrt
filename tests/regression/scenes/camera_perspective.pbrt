@@ -1,0 +1,7 @@
+# a perspective camera with depth of field, a screen window and a shutter of half a unit
+LookAt 1 2 10  0 0 0  0 1 0
+Camera "perspective" "float fov" 35 "float lensradius" 0.05 "float focaldistance" 9
+  "float screenwindow" [ -1 1 -0.5 0.75 ] "float shutterclose" 0.5
+Film "rgb" "integer xresolution" 64 "integer yresolution" 48 "float iso" 200
+WorldBegin
+Shape "sphere"

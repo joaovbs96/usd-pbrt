@@ -1,0 +1,7 @@
+# ambientocclusion has no path depth: nothing is authored
+LookAt 0 0 5  0 0 0  0 1 0
+Camera "perspective" "float fov" 40
+Film "rgb" "integer xresolution" 32 "integer yresolution" 24
+Integrator "ambientocclusion" "integer maxdepth" 9
+WorldBegin
+Shape "sphere"

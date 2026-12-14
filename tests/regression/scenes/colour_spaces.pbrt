@@ -1,0 +1,27 @@
+# RGB values in each colour space pbrt has, scoped by AttributeBegin, and an Attribute default
+Camera "perspective"
+WorldBegin
+AttributeBegin
+  ColorSpace "rec2020"
+  Material "diffuse" "rgb reflectance" [ 0.1 0.8 0.2 ]
+  Shape "sphere"
+  LightSource "point" "rgb I" [ 0 1 0 ]
+AttributeEnd
+AttributeBegin
+  ColorSpace "dci-p3"
+  Texture "tint" "spectrum" "scale" "rgb tex" [ 0.9 0.2 0.1 ] "float scale" 0.5
+  Material "diffuse" "texture reflectance" "tint"
+  Shape "sphere"
+AttributeEnd
+AttributeBegin
+  ColorSpace "aces2065-1"
+  Material "conductor" "rgb reflectance" [ 0.9 0.6 0.3 ]
+  Shape "sphere"
+  LightSource "distant" "rgb L" [ 1 1 1 ]
+  Attribute "material" "rgb reflectance" [ 0.5 0.5 0.5 ]
+  ColorSpace "srgb"
+  Material "diffuse"
+  Shape "sphere"
+AttributeEnd
+Material "diffuse" "rgb reflectance" [ 0.5 0.5 0.5 ]
+Shape "sphere"
